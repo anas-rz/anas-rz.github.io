@@ -45,8 +45,8 @@ latest_posts:
     <a class="cta-btn" href="{{ '/projects/' | relative_url }}"><i class="fa-solid fa-diagram-project mr-1"></i> View projects</a>
   </div>
   <p class="availability-note">
-    <i class="fa-regular fa-calendar-check mr-1"></i>
-    Completing my Ph.D. in <strong>December 2026</strong>. I am now talking with teams about ML Systems, Research Engineer, and postdoctoral roles.
+    <i class="fa-solid fa-briefcase mr-1"></i>
+    I am talking with teams about ML Systems, Research Engineer, and postdoctoral roles.
   </p>
 </div>
 
