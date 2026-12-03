@@ -173,6 +173,7 @@ latest_posts:
       <ul class="small text-muted proof-list">
         <li><strong>K3Node:</strong> matches the full PyTorch Geometric public API on TensorFlow, PyTorch, and JAX, with 700+ tests per backend</li>
         <li><strong>K3IM:</strong> 50+ vision architectures for 1D, 2D, and 3D data</li>
+        <li><strong>Keras-Proba:</strong> calibrated confidence and conformal prediction sets with guaranteed coverage for any trained model</li>
         <li><strong>Keras-Bio, Keras-SciML, Keras-Climate:</strong> protein, PDE, and Earth-observation models on all three backends</li>
       </ul>
       <div class="mt-auto pt-2"><a href="{{ '/projects/2_k3node/' | relative_url }}" class="small font-weight-bold section-link">Explore the libraries →</a></div>
@@ -217,6 +218,7 @@ latest_posts:
       <li><a href="https://github.com/anas-rz/attention-rs" target="_blank" rel="noopener noreferrer"><strong>attention-rs</strong></a>: 38+ attention mechanisms for Rust, with an interactive explorer</li>
       <li><a href="https://github.com/anas-rz/k3-node" target="_blank" rel="noopener noreferrer"><strong>K3Node</strong></a>: GNNs on any backend, with 90+ Colab notebooks</li>
       <li><a href="https://github.com/anas-rz/k3im" target="_blank" rel="noopener noreferrer"><strong>K3IM</strong></a>: 50+ vision architectures for 1D, 2D, and 3D data</li>
+      <li><a href="https://github.com/anas-rz/keras-proba" target="_blank" rel="noopener noreferrer"><strong>Keras-Proba</strong></a>: uncertainty for Keras 3, <code>pip install keras-proba</code></li>
       <li><a href="https://github.com/anas-rz/keras-bio" target="_blank" rel="noopener noreferrer"><strong>Keras-Bio</strong></a>: ESM-2, ProtT5, DNABERT, HyenaDNA, and ESMFold</li>
       <li><a href="https://github.com/anas-rz/keras-sciml" target="_blank" rel="noopener noreferrer"><strong>Keras-SciML</strong></a>: FNO, DeepONet, PINN, and PINO</li>
       <li><a href="https://github.com/anas-rz/keras-climate" target="_blank" rel="noopener noreferrer"><strong>Keras-Climate</strong></a>: satellite, forecasting, and nowcasting models</li>
@@ -304,7 +306,7 @@ latest_posts:
   <li><strong>2026:</strong> <em>SelfHeal</em>, a study of how bugs in LLM agents get fixed and a repair framework for them, accepted at <strong>EASE 2026</strong> (CORE A).</li>
   <li><strong>2026:</strong> Released <strong><a href="https://github.com/anas-rz/ForensiX" target="_blank" rel="noopener noreferrer">ForensiX</a></strong>, an open-source media forensics platform with 41 models and 250+ automated tests.</li>
   <li><strong>2026:</strong> Released <strong><a href="https://github.com/anas-rz/attention-rs" target="_blank" rel="noopener noreferrer">attention-rs</a></strong>, 38+ attention mechanisms in pure Rust with PyTorch parity, serving KV caches, and FlashAttention-2.</li>
-  <li><strong>2026:</strong> Released <strong>Keras-Bio</strong>, <strong>Keras-SciML</strong>, and <strong><a href="https://anas-rz.github.io/keras-climate" target="_blank" rel="noopener noreferrer">Keras-Climate</a></strong>, multi-backend libraries for biology, physics, and climate.</li>
+  <li><strong>2026:</strong> Released <strong>Keras-Proba</strong>, <strong>Keras-Bio</strong>, <strong>Keras-SciML</strong>, and <strong><a href="https://anas-rz.github.io/keras-climate" target="_blank" rel="noopener noreferrer">Keras-Climate</a></strong>, multi-backend libraries for uncertainty, biology, physics, and climate.</li>
   <li><strong>2025:</strong> Published <em>LocatorGraph</em>, which finds bugs in deep learning code with graph neural networks, in <strong>Empirical Software Engineering</strong> (Q1).</li>
   <li><strong>2024:</strong> <strong>Best Poster Award</strong> at <strong>IEEE IJCB 2024</strong> for <em>RuleBoost: A Neuro-Symbolic Framework for Robust Deepfake Detection</em>.</li>
 </ul>

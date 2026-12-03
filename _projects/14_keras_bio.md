@@ -2,7 +2,7 @@
 layout: page
 title: "Keras-Bio: Biological Foundation Models"
 description: "Protein and DNA foundation models (ESM-2, ProtT5, DNABERT, HyenaDNA, ESMFold) on TensorFlow, PyTorch, and JAX through Keras 3."
-importance: 6
+importance: 7
 category: "ML Systems"
 related_publications: false
 ---

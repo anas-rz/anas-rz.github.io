@@ -2,7 +2,7 @@
 layout: page
 title: "Keras-Climate & keras-geo"
 description: "Earth observation, climate forecasting, and weather nowcasting on any backend, including the NASA/IBM Prithvi geospatial foundation model in Keras 3."
-importance: 8
+importance: 9
 category: "ML Systems"
 related_publications: false
 ---

@@ -22,6 +22,10 @@ github_repos:
     language: Python
     description: 50+ vision and spatiotemporal architectures for 1D, 2D, and 3D data on any Keras 3 backend.
     docs: https://anas-rz.github.io/k3im
+  - repo: anas-rz/keras-proba
+    language: Python
+    description: Calibrated probabilities, error bars, and conformal prediction sets with guaranteed coverage for any Keras 3 model.
+    docs: https://anas-rz.github.io/keras-proba/
   - repo: anas-rz/keras-bio
     language: Python
     description: Protein and DNA foundation models (ESM-2, ProtT5, DNABERT, HyenaDNA, ESMFold) in multi-backend Keras 3.

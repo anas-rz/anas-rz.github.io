@@ -2,7 +2,7 @@
 layout: page
 title: "Keras-SciML: Scientific Machine Learning"
 description: "Fourier Neural Operators, DeepONet, PINN, and PINO with differentiable PDE operators and physics losses, tested on 3 backends and 3 Python versions."
-importance: 7
+importance: 8
 category: "ML Systems"
 related_publications: false
 ---
