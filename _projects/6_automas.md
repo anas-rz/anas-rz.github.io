@@ -1,37 +1,38 @@
 ---
 layout: page
-title: "AutoMAS: Automated Multi-Agent System Generation"
-description: "End-to-end framework generating functional multi-agent systems from natural language code intent across 5 cooperative agent layers (IEEE QRS 2026)."
+title: "AutoMAS: Generating Working Multi-Agent Systems"
+description: "Turns a plain-English description into a working multi-agent system: 82.75% Pass@1 across 91 real-world agentic systems (IEEE QRS 2026)."
 importance: 1
 category: "Research"
 related_publications: true
 ---
 
-# AutoMAS: Automated Multi-Agent System Generation
+> **At a glance:** Describe a multi-agent system in plain English and get working code. **82.75% Pass@1** on agentic systems from the literature and **72.58%** on GitHub systems, beating zero-shot and one-shot baselines.
+{: .block-tip }
 
-**Stack:** Python, LLM Agents, AST Parsing, Static/Dynamic Validation, Multi-Stage Testing  
+**Stack:** Python, LLM agents, AST parsing and validation, multi-stage testing  
 **Venue:** IEEE International Conference on Software Quality, Reliability and Security (QRS 2026)  
-**Authors:** Muhammad Anas Raza, Niful Islam, Mohammad Wardat
+**Authors:** **Muhammad Anas Raza**, Niful Islam, Mohammad Wardat
 
 ---
 
-## Overview
+## The problem
 
-**AutoMAS** is an end-to-end multi-agent framework designed to automate the construction of functional, deployable agentic software systems directly from high-level natural language intent. 
+A single LLM prompt can write a script, but a multi-agent system has an architecture, tools, message passing, and failure modes. One-shot generation produces code that looks right and does not run.
 
-Rather than relying on single-shot LLM prompts, AutoMAS structures system design into **5 specialized cooperative layers**:
-1. **Orchestrator Agent:** Deconstructs user intent into architectural specifications.
-2. **Architect Agent:** Defines message protocols, state machines, and inter-agent topologies.
-3. **Tool Agent:** Generates environment interfaces and tool bindings.
-4. **Code Generation Agent:** Implements executable agent logic.
-5. **Multi-Stage Tester Agent:** Executes automated syntax inspection, AST validation, runtime sandbox execution, and penalty-guided self-repair loops.
+## What I built
 
----
+**AutoMAS** splits system construction across **5 cooperating layers**:
 
-## Benchmark & Empirical Results
+1. **Orchestrator:** turns the user's intent into a specification.
+2. **Architect:** designs the agents and how they interact.
+3. **Tool Agent:** generates tool interfaces and bindings.
+4. **Code Generation Agent:** writes the executable agent logic.
+5. **Multi-Stage Tester:** runs syntax checks and AST validation, scores errors with a penalty-based taxonomy, repairs them automatically, and executes the system in isolation.
 
-* **Curated Evaluation Benchmark:** Built a comprehensive benchmark of **91 real-world agentic systems** sourced from recent academic literature and production open-source repositories.
-* **Literature Benchmark:** Achieved **82.75% Pass@1** and **89.78% system accuracy**, outperforming standard prompting strategies by over 28%.
-* **GitHub Benchmark:** Achieved **72.58% Pass@1** and **82.43% accuracy** on complex multi-repository setups.
-* Evaluated systematically across leading model backends including GPT-5.2, DeepSeek-v3.2, and Claude-Sonnet-4.6.
+## Results
 
+- **Benchmark:** **91 real-world agentic systems** that I collected from academic literature and open-source GitHub repositories across many domains.
+- **Literature benchmark:** **82.75% Pass@1** and **89.78% accuracy**.
+- **GitHub benchmark:** **72.58% Pass@1** and **82.43% accuracy**.
+- Evaluated with GPT-5.2, DeepSeek-v3.2, and Claude-Sonnet-4.6 as backends, and significantly better than zero-shot and one-shot baselines.

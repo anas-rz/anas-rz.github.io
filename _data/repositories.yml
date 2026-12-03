@@ -4,7 +4,11 @@ github_users:
 repo_description_lines_max: 2
 
 github_repos:
+  - anas-rz/ForensiX
+  - anas-rz/attention-rs
   - anas-rz/k3-node
   - anas-rz/k3im
+  - anas-rz/keras-bio
+  - anas-rz/keras-sciml
   - anas-rz/keras-climate
   - anas-rz/k3-addons

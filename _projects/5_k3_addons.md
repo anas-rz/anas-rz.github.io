@@ -3,7 +3,7 @@ layout: page
 title: "K3 Addons: Advanced Multi-Backend Components"
 description: "Specialized neural network layers, attention mechanisms (MobileViT, CBAM, ECA), and custom loss functions engineered for Keras 3."
 img: assets/img/k-addons.png
-importance: 5
+importance: 9
 category: "ML Systems"
 related_publications: false
 ---

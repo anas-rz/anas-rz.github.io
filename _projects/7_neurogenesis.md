@@ -1,32 +1,34 @@
 ---
 layout: page
-title: "NeuroGenesis: LLM-Driven Architecture Search"
-description: "Reasoning-guided Neural Architecture Search (NAS) using LLMs for systematic hypothesis formation across audio, video, images, and time-series (IEEE QRS 2026)."
-importance: 2
+title: "NeuroGenesis: Architecture Search Guided by LLMs"
+description: "Neural architecture search that reasons instead of guessing: 4 data modalities, 20 candidate backbones, and results that match or beat AutoKeras and AutoTS in far less search time (IEEE QRS 2026)."
+importance: 5
 category: "Research"
 related_publications: true
 ---
 
-# NeuroGenesis: LLM-Driven Neural Architecture Search
+> **At a glance:** Neural architecture search that forms and tests hypotheses instead of sampling blindly. Across 8 real datasets, it **matches or beats hand-crafted models and AutoML tools** (AutoKeras, AutoTS) while cutting search time sharply.
+{: .block-tip }
 
 **Stack:** Python, PyTorch, LLMs, AutoML, Neural Architecture Search (NAS)  
 **Venue:** IEEE International Conference on Software Quality, Reliability and Security (QRS 2026)  
-**Authors:** Muhammad Anas Raza, Niful Islam, Mohammad Wardat
+**Authors:** **Muhammad Anas Raza**, Niful Islam, Mohammad Wardat
 
 ---
 
-## Overview
+## The problem
 
-Traditional Neural Architecture Search (NAS) approaches rely heavily on brute-force random search, reinforcement learning, or genetic algorithms, which require massive compute clusters and evaluate hundreds of degenerate candidates without semantic reasoning.
+Classic NAS relies on random search, reinforcement learning, or evolution. It burns compute evaluating candidates without any reason to expect them to work.
 
-**NeuroGenesis** introduces a reasoning-guided NAS paradigm that replaces blind trial-and-error with systematic hypothesis formation, design justification, and iterative architectural refinement using LLMs.
+## What I built
 
----
+**NeuroGenesis** replaces trial and error with a reasoning loop: an LLM forms a hypothesis about what architecture should work, justifies it, and refines the design iteratively.
 
-## Key Innovations
+- **4 data modalities:** audio, video, images, and multivariate time series.
+- **Many task types:** classification, regression, and forecasting across **20 candidate backbones**.
+- **Cheap prototyping:** synthetic and toy datasets let it explore designs at almost no cost before training on the full data.
 
-* **Multimodal Search Space:** Evaluated across **4 distinct data modalities**: audio waveforms, raw video, spatial images, and multivariate time series (MTS).
-* **20 Candidate Backbones:** Supports modern backbones across classification, regression, and sequence forecasting.
-* **Rapid Prototyping:** Uses calibrated synthetic and toy datasets to explore model configurations at minimal GPU cost before transferring to full-scale datasets.
-* **Empirical Validation:** Benchmarked across **8 large real-world user datasets** and **22 specialized benchmarks**, matching or exceeding manually hand-crafted architectures and established AutoML tools (AutoKeras, AutoTS) while slashing total search duration.
+## Results
 
+- Evaluated on **8 large user datasets** and **22 toy datasets**.
+- Matches or outperforms hand-crafted models and rigid AutoML frameworks (AutoKeras, AutoTS) while sharply reducing search time.

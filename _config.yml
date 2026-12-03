@@ -9,9 +9,9 @@ last_name: Raza
 contact_note: >
   The best way to contact me is via email/Whatsapp. I am also available on LinkedIn and GitHub.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Ph.D. Candidate & ML Systems / Research Engineer specializing in high-performance inference (C++/ggml), agentic AI systems, deep learning reliability, and multi-backend frameworks. Contributor to Keras 3 and author of timm.cpp, K3Node, and K3IM.
+  ML Systems & Research Engineer who turns research into fast, tested, production-ready systems. Author of timm.cpp (up to 25.8x faster cold start than PyTorch), ForensiX, and K3Node; 20+ PRs merged into Keras 3; 12 papers, 230+ citations, and an IEEE IJCB 2024 Best Poster Award.
 footer_text: 
-keywords: jekyll, jekyll-theme, academic-website, portfolio-website # add your own keywords or leave empty
+keywords: Muhammad Anas Raza, ML systems engineer, research engineer, machine learning inference, C++, ggml, Keras 3, agentic AI, LLM agents, deepfake detection, media forensics, graph neural networks # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: ⚛️ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 

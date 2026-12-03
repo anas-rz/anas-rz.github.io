@@ -1,32 +1,34 @@
 ---
 layout: page
-title: "LocatorGraph: GNN Fault Localization for DL Programs"
-description: "Novel GNN framework converting sequence model code into TraceGraphs to localize structural and runtime deep learning bugs (Empirical Software Engineering 2025)."
+title: "LocatorGraph: Finding Bugs in Deep Learning Code"
+description: "Graph neural networks that pinpoint the exact faulty node in a model's computation graph: 89.46% AUC on bug identification across 152 sequence models (Empirical Software Engineering 2025)."
 importance: 3
 category: "Research"
 related_publications: true
 ---
 
-# LocatorGraph: GNN Fault Localization for Deep Learning Programs
+> **At a glance:** Points to **the exact node** that causes a deep learning bug, with **81.54% accuracy**, better than every baseline fault-localization method tested. Published in a Q1 journal.
+{: .block-tip }
 
-**Stack:** Python, Graph Neural Networks, PyTorch Geometric, AST Analysis  
-**Journal:** Empirical Software Engineering (EMSE), 30(5):119, 2025  
+**Stack:** Python, Graph Neural Networks, PyTorch Geometric, AST analysis  
+**Journal:** Empirical Software Engineering (Q1), 30(5):119, 2025  
 **DOI:** [10.1007/s10664-025-10666-6](https://doi.org/10.1007/s10664-025-10666-6)  
-**Authors:** Muhammad Anas Raza, Mohammad Wardat
+**Authors:** **Muhammad Anas Raza**, Mohammad Wardat
 
 ---
 
-## Overview
+## The problem
 
-Localizing bugs in deep learning code is notoriously difficult due to complex dataflow dependencies, dynamic tensor shapes, and silent runtime dimension mismatches. 
+Bugs in deep learning code rarely crash. They show up as shape mismatches, silent wrong outputs, or models that never converge, and the cause is buried in the dataflow.
 
-**LocatorGraph (LG)** introduces a Graph Neural Network-based fault localization framework that parses sequence-based model code (RNNs, LSTMs, GRUs, Transformers, gMLP) into structured **TraceGraphs** to identify and pinpoint root causes of failure.
+## What I built
 
----
+**LocatorGraph (LG)** converts the code of sequence models (RNNs, LSTMs, GRUs, Transformers, gMLP) into **TraceGraphs**. It then uses a graph neural network to decide whether the model is buggy and to point to the node responsible.
 
-## Empirical Evaluation (152 Sequence Models)
+## Results (152 sequence models, buggy and patched)
 
-* **Bug Identification:** Achieved **89.46% AUC** and **81.34% F1-score** in classifying whether a sequence model implementation contains structural flaws.
-* **Feature Inspection:** Achieved **91.19% accuracy** and **89.68% F1-score** on inspecting graph-based computation features.
-* **Faulty Node Pinpointing:** Localized exact bug-causing nodes within computation graphs with **81.54% accuracy** and **79.98% F1-score**, consistently outperforming baseline spectra-based and static fault localization techniques.
-
+| Task | Result |
+|---|---|
+| Bug identification | **89.46% AUC**, **81.34% F1** |
+| Graph-based feature inspection | **91.19% accuracy**, **89.68% F1** |
+| Finding the faulty node | **81.54% accuracy**, **79.98% F1**; better than all baseline fault-localization methods |

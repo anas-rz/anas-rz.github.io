@@ -1,29 +1,23 @@
 ---
 layout: page
-title: "Healthcare Point of Sale & AWS Cloud Architecture"
-description: "Cloud-native healthcare POS and inventory microservice featuring AWS S3 streaming upload pipelines, MongoDB aggregations, and 5-tier role authorization."
+title: "Pharmacy Point of Sale on AWS"
+description: "Point-of-sale and inventory backend for a medical store: AWS S3 streaming uploads, MongoDB sales analytics, customer credit ledgers, and 5 user roles."
 importance: 2
 category: "Full-Stack"
 related_publications: false
 ---
 
-# Healthcare Point of Sale & AWS Cloud Architecture
+> **At a glance:** Runs a medical store's daily operations: sales, invoicing, stock, customer credit, and revenue reporting, with images on AWS S3 and five levels of access control.
+{: .block-tip }
 
 **Stack:** Node.js, Express, Apollo Server Express, GraphQL, MongoDB, Mongoose, AWS SDK v3 (S3 streaming), Cloudinary, JWT, RBAC
 
 ---
 
-## Overview
+## What I built
 
-A robust commercial healthcare point-of-sale (POS) and inventory backend engineered for automated medical store operations, prescription verification, and comprehensive financial ledger accounting.
-
----
-
-## Technical Highlights
-
-* **AWS S3 Streaming Storage Pipeline:** Implemented resilient cloud storage with AWS SDK v3 (`@aws-sdk/client-s3` and `@aws-sdk/lib-storage`), streaming prescription documents and medication product photography directly to S3 buckets with UUID key resolution.
-* **Complex Aggregation Pipelines:** Authored high-performance MongoDB aggregation pipelines (`$match`, `$group`, `$sort`, `$dateToString`, `$sum`) powering real-time daily/weekly sales analytics, category margin tracking, and inventory turnover reports.
-* **Transactional Invoicing & POS Logic:** Engineered sales resolvers managing line items, barcode queries, automated inventory deductions, and customizable receipt printing.
-* **Patient Credit Ledger:** Dedicated balance-tracking subsystem managing accounts receivable and payment reconciliation for recurring patients.
-* **5-Tier Role Authorization:** Fine-grained healthcare RBAC safeguarding clinical and transactional data across `ADMIN`, `PHARMACIST`, `STAFF`, `MANAGER`, and `CUSTOMER`.
-
+- **Image storage on AWS S3:** a streaming upload pipeline using AWS SDK v3 (`@aws-sdk/client-s3`, `@aws-sdk/lib-storage`) for product and prescription images, with UUID-based keys.
+- **Sales analytics:** MongoDB aggregation pipelines (`$match`, `$group`, `$sort`, `$dateToString`, `$sum`) for daily and weekly sales trends, revenue analytics, and profit margins by category.
+- **Point of sale and invoicing:** sales resolvers and data models (`sale`, `saleItem`) that track line items, look up products by barcode or SKU, deduct stock automatically, apply discounts, and generate receipts.
+- **Customer credit:** balance tracking and full ledger history for regular customers.
+- **Five access roles:** `ADMIN`, `PHARMACIST`, `STAFF`, `MANAGER`, and `CUSTOMER`.

@@ -1,37 +1,31 @@
 ---
 layout: page
-title: "Production Real-Time Food Delivery Ecosystem"
-description: "Full-stack real-time platform with Apollo Server 4 GraphQL microservices, React 19 web ordering client, and React Native / Expo SDK 53 cross-platform mobile apps."
+title: "Real-Time Food Delivery Platform"
+description: "GraphQL backend with sub-second live order updates, a React 19 web client, and two React Native/Expo mobile apps for customers and managers."
 importance: 1
 category: "Full-Stack"
 related_publications: false
 ---
 
-# Real-Time Food Delivery Ecosystem & Apollo GraphQL Platform
+> **At a glance:** Four connected apps (backend, web, customer mobile, manager mobile) that push new orders to the kitchen in **under a second**, with role-based security and English/Urdu support.
+{: .block-tip }
 
 **Stack:** Node.js, Express, Apollo Server 4, GraphQL, WebSockets (`graphql-ws`), MongoDB, React 19, Vite, Tailwind CSS v4, React Native, Expo SDK 53, TypeScript, Apollo Client, Cloudinary, JWT, RBAC
 
 ---
 
-## Overview
+## What I built
 
-A production-grade, multi-client real-time ordering and fulfillment ecosystem consisting of an Apollo GraphQL microservice, single-page web ordering portal, and specialized customer and store-manager mobile applications.
-
----
-
-## Architecture & Components
-
-* **Real-Time Backend (`restaurant-apollo-backend`):**
-  * Engineered a decoupled GraphQL microservice with Apollo Server 4 and MongoDB.
-  * Implemented real-time WebSocket subscriptions (`graphql-ws`, Pub/Sub) providing instant notification dispatch (`NEW_ORDER_ADDED`) to kitchen and operations dashboards with sub-second latency.
-  * Role-based access control (RBAC) middleware across `ADMIN`, `MANAGER`, `STAFF`, and `CUSTOMER` roles secured with JWT and bcrypt.
-* **Customer Mobile App (`UserFrontendRestaurantNative`):**
-  * Built using **React Native**, **Expo Router**, and **TypeScript**.
-  * Features persistent cart management, dynamic hero banners, order history tracking, and bilingual localization (English / Urdu).
-* **Manager Operations App (`RestaurantFrontendNative`):**
-  * Live order transition queue (Pending $\rightarrow$ Preparing $\rightarrow$ Out for Delivery $\rightarrow$ Completed).
-  * Multipart image uploads directly to Cloudinary CDN via `apollo-upload-client`.
-* **Responsive Web Ordering Portal (`restaurant-app-web-frontend`):**
-  * Built with **React 19**, **Vite**, and **Tailwind CSS v4**.
-  * Includes client-side localization dictionary and robust checkout validation pipelines.
-
+- **Real-time backend (`restaurant-apollo-backend`):**
+  - A standalone GraphQL service built on Apollo Server 4 and MongoDB.
+  - WebSocket subscriptions (`graphql-ws`, Pub/Sub) that push new orders (`NEW_ORDER_ADDED`) to operations dashboards with **sub-second latency**.
+  - Role-based access control across `ADMIN`, `MANAGER`, `STAFF`, and `CUSTOMER`, using JWT and bcrypt.
+- **Customer mobile app (`UserFrontendRestaurantNative`):**
+  - Built with **React Native**, **Expo Router**, and **TypeScript**.
+  - A cart that persists between sessions, promotional banners, order history tracking, and English/Urdu localization.
+- **Manager operations app (`RestaurantFrontendNative`):**
+  - A live order queue (Pending → Preparing → Out for Delivery → Completed).
+  - Menu management, with image uploads straight to the Cloudinary CDN through `apollo-upload-client`.
+- **Web ordering client (`restaurant-app-web-frontend`):**
+  - Built with **React 19**, **Vite**, and **Tailwind CSS v4**.
+  - English/Urdu localization and validation of delivery and contact details.

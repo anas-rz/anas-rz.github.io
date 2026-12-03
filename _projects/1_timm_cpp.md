@@ -1,31 +1,44 @@
 ---
 layout: page
 title: "timm.cpp: Vision Model Inference in C++"
-description: "High-performance zero-dependency C++17 inference engine executing PyTorch/timm models via GGUF/ggml with up to 25.8x faster cold start."
+description: "106 PyTorch/timm vision models running in pure C++ with up to 25.8× faster cold start and 3.4–5.8× smaller weights. No Python at runtime."
 importance: 1
 category: "ML Systems"
 related_publications: false
 ---
 
-# timm.cpp: High-Performance Vision Inference in C++
+> **At a glance:** Up to **25.8× faster cold start** than PyTorch, **3.4–5.8× smaller** weights, and **106 architectures** verified to cosine similarity ≥ 0.999997, with no Python at runtime.
+{: .block-tip }
 
 **Stack:** C++17, ggml, GGUF, PyTorch, Python, timm, CMake, Docker, CUDA, Metal, Vulkan  
-**Status:** Ongoing Engine Development & Tool Paper
+**Status:** In active development; a tool paper on serverless vision inference is in preparation.
 
 ---
 
-## Overview
+## The problem
 
-`timm.cpp` is a high-performance C++ inference engine (`libtimm_cpp`) running PyTorch/timm computer vision models via GGUF and ggml with **zero Python dependency** at runtime. Designed specifically for low-latency edge deployment, serverless cold-start optimization, and embedded systems, it eliminates Python runtime overhead completely.
+Serverless functions and edge devices pay for every millisecond of start-up and every megabyte of model. A PyTorch vision model has to start an interpreter, import a framework, and build Python objects before it can classify a single image. For a small model, that can take seconds.
 
----
+## What I built
 
-## Key Highlights & Achievements
+`timm.cpp` (`libtimm_cpp`) is a C++ inference engine that runs PyTorch/timm vision models from GGUF files through ggml, with **no Python dependency** at runtime.
 
-* **106 Vision Architectures Hand-Ported:** Fully ported and validated 106 vision model families including ConvNeXt, ViT/DeiT3, Swin Transformer, ResNet, LeViT, EfficientNet, CaiT, HRNet, CrossViT, MobileNetV3/V5, MetaFormer, and MLP-Mixer.
-* **Strict Numerical Parity:** Achieves strict numerical parity against PyTorch references with mean **Cosine Similarity $\ge 0.999997$**.
-* **Up to 25.8× Faster Cold-Start Latency:** Achieved up to 25.8× faster cold-start load times compared to PyTorch (e.g., 95 ms vs. 2,453 ms on LeViT; 99 ms vs. 1,667 ms on ResNet-18) leveraging zero-copy POSIX `mmap` and eliminating dynamic Python object initialization overhead.
-* **Calibrated Mixed-Precision Quantization (`timm-quantize`):** Implemented sensitivity-aware mixed-precision quantization (`f16`, `q8_0`, `q4_0`, `q4_k`) using Pearson drift calibration on unlabelled calibration sets; compresses weights by **3.4× to 5.8×** (e.g., ResNet-50 from 97 MB down to 14 to 24 MB) while preserving 98%+ agreement with F32.
-* **Embedded HTTP Microservice (`timm-server`):** Built a standalone C++ inference server (style of `llama-server`) featuring an embedded zero-dependency Web UI, REST endpoints (`/v1/classify`, `/v1/embeddings`, `/v1/features`), Prometheus `/metrics`, multi-model LRU memory eviction, and dynamic bucketed graph batching (`ggml_gallocr`).
-* **Multi-Backend Hardware Acceleration:** Supports CPU (SIMD AVX2, AVX-512, ARM NEON with llamafile sgemm kernels), NVIDIA CUDA (cuBLAS), Vulkan, Apple Metal, Intel SYCL, and AMD HIP/ROCm.
+- **106 vision architectures ported by hand:** ConvNeXt, ViT/DeiT3, Swin, ResNet, LeViT, EfficientNet, CaiT, HRNet, CrossViT, MobileNetV3/V5, MetaFormer, MLP-Mixer, and more. Each takes 118–258 lines of C++, about **15.5× fewer lines** than the Python reference.
+- **`timm-quantize`:** sensitivity-aware mixed-precision quantization (`f16`, `q8_0`, `q4_0`, `q4_k`) that uses Pearson drift calibration on unlabelled data.
+- **`timm-server`:** an HTTP inference server in the style of `llama-server`, with a built-in web UI, REST endpoints (`/v1/classify`, `/v1/embeddings`, `/v1/features`), Prometheus `/metrics`, LRU eviction across models (`--max-memory-mb`), and bucketed graph batching (`ggml_gallocr`).
+- **Runs on most hardware:** CPU (AVX2, AVX-512, ARM NEON with llamafile sgemm kernels), NVIDIA CUDA (cuBLAS), Vulkan, Apple Metal, Intel SYCL, AMD HIP/ROCm, OpenCL, and Huawei CANN.
 
+## Results
+
+| Metric | Result |
+|---|---|
+| Cold start, LeViT | **95 ms** vs. 2,453 ms in PyTorch |
+| Cold start, ResNet-18 | **99 ms** vs. 1,667 ms in PyTorch |
+| Best cold-start speedup | **25.8×** (zero-copy POSIX `mmap`) |
+| Weight compression | **3.4× (Q8_0) to 5.8× (Q4_0)**; ResNet-50 goes from 97 MB to 14–24 MB |
+| Agreement with F32 after quantization | **98%+** |
+| Numerical parity with PyTorch | mean cosine similarity **≥ 0.999997** |
+
+## Who it's for
+
+Teams that serve vision models on serverless platforms, on edge devices, or anywhere the Python start-up cost and footprint are the bottleneck.

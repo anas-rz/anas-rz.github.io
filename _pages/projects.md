@@ -2,7 +2,7 @@
 layout: page
 title: projects
 permalink: /projects/
-description: Open-source systems, multi-backend ML frameworks, AI systems research, and production platforms.
+description: "Each project starts with the problem it solves and the measured result. Every number links back to a paper, a DOI, or a public repository."
 nav: true
 nav_order: 3
 display_categories: ["ML Systems", "Research", "Full-Stack"]

@@ -1,31 +1,29 @@
 ---
 layout: page
 title: "Keras-Climate & keras-geo"
-description: "Multi-backend framework for Earth observation, satellite imagery, climate modeling, and weather nowcasting in Keras 3."
-importance: 4
+description: "Earth observation, climate forecasting, and weather nowcasting on any backend, including the NASA/IBM Prithvi geospatial foundation model in Keras 3."
+importance: 8
 category: "ML Systems"
 related_publications: false
 ---
 
-# Keras-Climate & keras-geo: Earth Observation in Keras 3
+> **At a glance:** Satellite segmentation, long-range climate forecasting, radar nowcasting, and the NASA/IBM Prithvi foundation model, all in one Keras 3 library that runs on PyTorch, TensorFlow, or JAX.
+{: .block-tip }
 
 **Stack:** Keras 3, PyTorch, TensorFlow, JAX, Python  
-**Code:** [github.com/anas-rz/keras-climate](https://github.com/anas-rz/keras-climate)  
-**Docs:** [anas-rz.github.io/keras-climate/](https://anas-rz.github.io/keras-climate/)
+**Code:** [github.com/anas-rz/keras-climate](https://github.com/anas-rz/keras-climate) · **Docs:** [anas-rz.github.io/keras-climate](https://anas-rz.github.io/keras-climate/)
 
 ---
 
-## Overview
+## What I built
 
-**Keras-Climate** is a modern, backend-agnostic framework built on Keras 3 dedicated to **Earth observation, climate modeling, weather forecasting, and remote sensing**. It allows scientists and ML engineers to train and evaluate geospatial models seamlessly on PyTorch, TensorFlow, or JAX.
+- **Multispectral remote sensing:** `UNet` and `SegFormer` for 4-band satellite input (RGB + near-infrared).
+- **Long-range climate forecasting:** `PatchTST` for multivariate climate variables (for example, a 336-step input and a 96-step forecast across 7 channels).
+- **Precipitation nowcasting:** `ConvLSTMNowcaster` for radar and weather data.
+- **Geospatial foundation model:** `PrithviClassifier`, which brings the NASA/IBM foundation model into Keras 3.
+- **Weight porting:** automated pipelines that move pretrained PyTorch weights into Keras 3 and verify numerical parity.
+- **keras-geo:** a multi-backend Keras port of TorchGeo, with ViT weight-conversion tools.
 
----
+## Related work
 
-## Key Capabilities
-
-* **Multispectral Remote Sensing:** Implemented `UNet` and `SegFormer` architectures specialized for multi-band satellite data (RGB + Near-Infrared).
-* **Long-Term Multivariate Climate Forecasting:** Configured `PatchTST` for multi-variable atmospheric and climate sequences (e.g., input seq_len=336, forecast horizon pred_len=96 across 7 channels).
-* **Radar & Precipitation Nowcasting:** `ConvLSTMNowcaster` for spatiotemporal radar and weather nowcasting.
-* **Geospatial Foundation Model:** `PrithviClassifier`, integrating the NASA/IBM geospatial foundation model directly into the multi-backend Keras 3 ecosystem with automated weight porting and parity checks.
-* **keras-geo:** Companion library porting key TorchGeo modules into multi-backend Keras 3 with dedicated ViT weight converters.
-
+[Keras-SciML](../15_keras_sciml/) adds neural operators and physics-informed models, including sea-surface temperature workflows.

@@ -1,34 +1,34 @@
 ---
 layout: page
-title: "K3Node: Multi-Backend Graph Neural Networks"
-description: "High-performance GNN library achieving 100% public API parity with PyTorch Geometric across TensorFlow, PyTorch, and JAX with 700+ tests per backend."
-importance: 2
+title: "K3Node: Graph Neural Networks on Any Backend"
+description: "Matches the full PyTorch Geometric public API on TensorFlow, PyTorch, and JAX: 65+ conv layers, 5 pretrained foundation models, and 700+ tests per backend."
+importance: 4
 category: "ML Systems"
 related_publications: false
 ---
 
-# K3Node: Multi-Backend Graph Neural Networks for Keras 3
+> **At a glance:** Write a graph neural network once and run it on TensorFlow, PyTorch, or JAX, with the same API as PyTorch Geometric and **700+ tests per backend**.
+{: .block-tip }
 
 **Stack:** Keras 3, PyTorch, TensorFlow, JAX, Python  
 **Code:** [github.com/anas-rz/k3-node](https://github.com/anas-rz/k3-node)
 
 ---
 
-## Overview
+## The problem
 
-**K3Node** is a next-generation Graph Neural Network (GNN) library designed to achieve **100% public API parity with PyTorch Geometric (PyG)**, fully executable across **TensorFlow, PyTorch, and JAX** with native GPU and TPU acceleration through Keras 3.
+PyTorch Geometric is the standard graph learning library, but it only runs on PyTorch. Teams on TensorFlow or JAX either rewrite models or go without.
 
----
+## What I built
 
-## Architectural Highlights
+**K3Node** matches **the full public API of PyTorch Geometric (PyG)** and runs on **TensorFlow, PyTorch, and JAX** with GPU and TPU acceleration through Keras 3.
 
-* **65+ Convolution Layers:** Implemented core and advanced message-passing operators including `GCNConv`, `GATv2Conv`, `TransformerConv`, `GPSConv`, `PNAConv`, `SchNet`, `DimeNetPlusPlus`, and `ViSNet`.
-* **26 Aggregation & 31 Pooling Operators:** Advanced graph pooling schemes including hierarchical coarsening (TopK, SAG, ASAP, EdgePooling) and 3D spatial voxel/k-NN pooling, paired with flexible aggregations (SetTransformer, GraphMultisetTransformer, Set2Set, DeepSets, LSTMAggregation).
-* **5 Pre-Trained Foundation Models:** Complete weight-converter pipelines for pre-trained foundation models:
-  * **GraphMAE2** (masked graph autoencoder)
-  * **Graphormer** (2D & 3D molecular transformer)
-  * **GraphGPS** (general powerful spatial/spectral architecture)
-  * **GROVER** & **Mole-BERT** (molecular representation models)
-* **Knowledge Graph Embeddings:** Implemented 5 KG embedding models (`TransE`, `RotatE`, `DistMult`, `ComplEx`, `KGTripletLoader`), 46 high-level models, and 26 mini-batch samplers (`NeighborLoader`, `ClusterLoader`, `GraphSAINTSampler`).
-* **Rigorous Parity Testing:** Engineered **700+ unit tests per backend**, checking gradient flow, weight learning, and numerical parity against PyG reference checkpoints; authored 90+ Colab example notebooks.
+- **65+ convolution layers**, including `GCNConv`, `GATv2Conv`, `TransformerConv`, `GPSConv`, `PNAConv`, `SchNet`, `DimeNetPlusPlus`, and `ViSNet`.
+- **26 aggregation operators** (SetTransformer, GraphMultisetTransformer, Set2Set, DeepSets, LSTMAggregation), **31 pooling operators** (TopK, SAG, ASAP, and Edge coarsening; 3D voxel and k-NN pooling), and **11 normalization layers**.
+- **5 pretrained foundation models with weight converters:** **GraphMAE2**, **Graphormer** (2D and 3D), **GraphGPS**, **GROVER**, and **Mole-BERT**.
+- **5 knowledge-graph embedding models** (`TransE`, `RotatE`, `DistMult`, `ComplEx`, `KGTripletLoader`), 46 high-level GNN models, 19 data structures, and 26 mini-batch samplers (`NeighborLoader`, `ClusterLoader`, `GraphSAINTSampler`).
 
+## Testing
+
+- **700+ unit tests per backend**, plus weight-learning tests and numerical parity tests against PyG reference checkpoints.
+- **90+ Colab example notebooks**, free to run.
