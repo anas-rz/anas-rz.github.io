@@ -11,7 +11,7 @@ cv:
 
   sections:
     Summary:
-      - bullet: "ML Systems and Research Engineer with 5+ years of research and industry experience turning ML research into fast, tested, production-ready systems. Author of 12 papers (7 first-author, 230+ citations) and winner of the IEEE IJCB 2024 Best Poster Award; 20+ pull requests merged into Keras 3. Built timm.cpp (106 vision models in C++, up to 25.8x faster cold start than PyTorch), ForensiX (open-source media forensics platform with 41 models), attention-rs (38+ attention mechanisms in Rust with PyTorch parity), and multi-backend libraries for graphs, vision, uncertainty, biology, and scientific ML (K3Node, K3IM, Keras-Proba, Keras-Bio, Keras-SciML, Keras-Climate)."
+      - bullet: "ML Systems and Research Engineer with 5+ years of research and industry experience turning ML research into fast, tested, production-ready systems. Author of 12 papers (7 first-author, 250+ citations) and winner of the IEEE IJCB 2024 Best Poster Award; 20+ pull requests merged into Keras 3. Built timm.cpp (106 vision models in C++, up to 25.8x faster cold start than PyTorch), ForensiX (open-source media forensics platform with 41 models), attention-rs (38+ attention mechanisms in Rust with PyTorch parity), and multi-backend libraries for graphs, vision, uncertainty, biology, and scientific ML (K3Node, K3IM, Keras-Proba, Keras-Bio, Keras-SciML, Keras-Climate)."
 
     Education:
       - institution: Oakland University

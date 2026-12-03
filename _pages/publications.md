@@ -2,7 +2,7 @@
 layout: page
 permalink: /publications/
 title: publications
-description: "12 papers (7 first-author) with 230+ citations, including a Best Poster Award at IEEE IJCB 2024 and Q1 journals. Newest first."
+description: "12 papers (7 first-author) with 250+ citations, including a Best Poster Award at IEEE IJCB 2024 and Q1 journals. Newest first."
 nav: true
 nav_order: 2
 ---
@@ -12,8 +12,8 @@ nav_order: 2
 <div class="pub-stats">
   <span><i class="fa-solid fa-file-lines"></i><strong>12</strong> papers</span>
   <span><i class="fa-solid fa-pen-nib"></i><strong>7</strong> first-author</span>
-  <span><i class="fa-solid fa-quote-right"></i><strong>230+</strong> citations</span>
-  <span><i class="fa-solid fa-chart-line"></i>h-index <strong>5</strong></span>
+  <span><i class="fa-solid fa-quote-right"></i><strong>252</strong> citations</span>
+  <span><i class="fa-solid fa-chart-line"></i>h-index <strong>6</strong></span>
   <span class="pub-stat-award"><i class="fa-solid fa-trophy"></i>Best Poster, IEEE IJCB 2024</span>
   <a class="pub-scholar" href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}" target="_blank" rel="noopener noreferrer"
     ><i class="ai ai-google-scholar"></i> Google Scholar →</a

@@ -37,7 +37,7 @@ latest_posts:
   <p style="font-size: 0.98rem; line-height: 1.75; font-weight: 400; color: var(--global-text-color);">
     I am a <strong>Ph.D. candidate in Computer Science &amp; Informatics at Oakland University</strong> with 5+ years of research and industry experience.
     I wrote <strong>timm.cpp</strong>, a C++ engine that loads 106 vision models <strong>up to 25.8× faster</strong> than PyTorch.
-    I have <strong>20+ pull requests merged into Keras 3</strong>, and my papers have <strong>230+ citations</strong>, including an <strong>IEEE IJCB 2024 Best Poster Award</strong>.
+    I have <strong>20+ pull requests merged into Keras 3</strong>, and my papers have <strong>250+ citations</strong>, including an <strong>IEEE IJCB 2024 Best Poster Award</strong>.
   </p>
   <div class="cta-row">
     <a class="cta-btn cta-primary" href="mailto:{{ site.data.socials.email }}?subject=Role%20inquiry%20from%20your%20portfolio"><i class="fa-solid fa-envelope mr-1"></i> Start a conversation</a>
@@ -77,8 +77,8 @@ latest_posts:
   </div>
   <div class="col-6 col-md-4 mb-3">
     <div class="p-3 rounded metric-card">
-      <div class="metric-value">230+</div>
-      <div class="metric-label">Citations · h-index 5</div>
+      <div class="metric-value">250+</div>
+      <div class="metric-label">Citations · h-index 6</div>
     </div>
   </div>
   <div class="col-6 col-md-4 mb-3">
@@ -101,7 +101,7 @@ latest_posts:
   </div>
   <div class="col-6 col-md-4 mb-3">
     <div class="p-3 rounded metric-card">
-      <div class="metric-value">129</div>
+      <div class="metric-value">137</div>
       <div class="metric-label">Citations on one CVPRW paper</div>
     </div>
   </div>
@@ -151,7 +151,7 @@ latest_posts:
     <div class="p-3 rounded h-100 system-feature-card">
       <div class="d-flex justify-content-between align-items-center mb-2">
         <h5 class="font-weight-bold mb-0" style="font-size: 1.05rem;"><i class="fa-solid fa-shield-halved mr-2" style="color: var(--global-theme-color);"></i>Deepfake detection you can defend</h5>
-        <span class="project-tag">Best Poster · 129 cites</span>
+        <span class="project-tag">Best Poster · 137 cites</span>
       </div>
       <p class="small mb-2 problem-line"><strong>The problem:</strong> Trust &amp; safety teams need detectors that are accurate, calibrated, and fair, not just a score.</p>
       <ul class="small text-muted proof-list">
@@ -204,7 +204,7 @@ latest_posts:
   <div class="col-md-6 mb-4">
     <h4 class="font-weight-bold mb-3" style="font-size: 1.15rem;">Other people build on this work</h4>
     <ul class="small proof-list" style="line-height: 1.75;">
-      <li><strong>Multimodaltrace</strong> (CVPR Workshops 2023) has <strong>129 citations</strong>. <strong>HolisticDFD</strong> (<em>Information Sciences</em>, Q1) has <strong>45</strong>.</li>
+      <li><strong>Multimodaltrace</strong> (CVPR Workshops 2023) has <strong>137 citations</strong>. <strong>HolisticDFD</strong> (<em>Information Sciences</em>, Q1) has <strong>46</strong>.</li>
       <li>The <strong>Keras 3</strong> maintainers merged my <strong>20+ pull requests</strong>, including DeepLabV3Plus, Vision Transformers, and SimSiam.</li>
       <li>Students I mentored published their work: an undergraduate at <strong>IEEE BigData 2024</strong> (TransBug), another at <strong>IEEE BigData 2024</strong> (RAGFix), and a Ph.D. student at <strong>EASE 2026</strong> (SelfHeal).</li>
       <li>I mentored 3 <strong>NSF REU</strong> undergraduates (2022–2023) and designed an <strong>NSF NAIRR Edge AI workshop module</strong>.</li>
