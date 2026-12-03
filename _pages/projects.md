@@ -75,41 +75,21 @@ horizontal: false
 </div>
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap');
-
-  body,
-  h1, h2, h3, h4, h5, h6,
-  .category,
-  .card-title, .card-text,
-  button, a {
-    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
-  }
-
   .category-jump-pill {
-    padding: 4px 12px;
-    font-size: 0.82rem;
+    padding: 5px 14px;
+    font-size: 0.84rem;
     font-weight: 500;
-    border-radius: 9999px;
+    border-radius: 999px;
     border: 1px solid var(--global-divider-color);
-    background: var(--global-code-bg-color);
+    background: var(--global-card-bg-color);
     color: var(--global-text-color) !important;
     text-decoration: none !important;
-    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
   }
   .category-jump-pill:hover {
     border-color: var(--global-theme-color);
     color: var(--global-theme-color) !important;
     transform: translateY(-1px);
-  }
-
-  .card.hoverable {
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    border: 1px solid var(--global-divider-color);
-    background: var(--global-card-bg-color);
-  }
-  .card.hoverable:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
-    border-color: var(--global-theme-color);
   }
 </style>
