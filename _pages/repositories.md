@@ -2,6 +2,7 @@
 layout: page
 permalink: /repositories/
 title: repositories
+seo_title: "Open-Source Repositories | Muhammad Anas Raza"
 description: "Open-source libraries you can install today: media forensics, attention in Rust, graph neural networks, vision models, and scientific ML on TensorFlow, PyTorch, and JAX."
 nav: true
 nav_order: 4

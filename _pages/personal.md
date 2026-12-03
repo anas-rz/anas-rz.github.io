@@ -2,7 +2,8 @@
 layout: page
 permalink: /personal/
 title: personal
-description: A little about me away from the keyboard.
+seo_title: "Personal: Reading, Boxing & Fitness | Muhammad Anas Raza"
+description: "Away from the keyboard: Muhammad Anas Raza on reading self-help books, always learning, boxing with Dragon Gate Martial Arts at Oakland University, and training for 20 pull-ups."
 nav: true
 nav_order: 6
 ---

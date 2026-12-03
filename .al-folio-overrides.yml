@@ -1,6 +1,13 @@
 ---
 version: 1
 overrides:
+  _includes/metadata.liquid:
+    owner: al_folio_core
+    gem_version: 1.0.11
+    upstream_path: _includes/metadata.liquid
+    upstream_sha256: b9b8ea49980bb85109e344198a3b97818fcb6f5fec89e11f98e46af1529bc96a
+    local_sha256: 99a4873d0db6afea1c1486a94ae068deadc9ba2cc3d860ffcf8f592ef62860b5
+    acknowledged_at: "2026-12-03"
   _sass/_themes.scss:
     owner: al_folio_core
     gem_version: 1.0.11

@@ -1,6 +1,8 @@
 ---
 layout: about
 title: about
+seo_title: "Muhammad Anas Raza | ML Systems & Research Engineer"
+description: "Muhammad Anas Raza is an ML systems and research engineer and Ph.D. candidate at Oakland University who builds fast, tested ML systems: timm.cpp, ForensiX, and Keras 3 libraries."
 permalink: /
 subtitle: ML Systems &amp; Research Engineer · Ph.D. Candidate, Oakland University
 
@@ -537,4 +539,34 @@ latest_posts:
       fig.style.setProperty("--tilt-y", "0deg");
     });
   })();
+</script>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": "{{ site.url }}/#person",
+    "name": "Muhammad Anas Raza",
+    "givenName": "Muhammad Anas",
+    "familyName": "Raza",
+    "jobTitle": "ML Systems & Research Engineer",
+    "description": "ML Systems & Research Engineer and PhD candidate at Oakland University. Builds fast, tested, production-ready ML systems.",
+    "url": "{{ site.url }}/",
+    "image": "{{ site.url }}/assets/img/prof_pic_future.jpg",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Oakland University",
+      "url": "https://www.oakland.edu/"
+    },
+    "hasOccupation": [
+      { "@type": "Occupation", "name": "ML Systems & Research Engineer" },
+      { "@type": "Occupation", "name": "PhD Candidate in Computer Science and Informatics, Oakland University" }
+    ],
+    "knowsAbout": ["Machine learning systems", "ML inference", "LLM agents", "Deepfake detection", "Graph neural networks", "Keras 3", "C++", "Rust"],
+    "sameAs": [
+      "https://github.com/{{ site.data.socials.github_username }}",
+      "https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}",
+      "https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}"
+    ]
+  }
 </script>

@@ -1,6 +1,7 @@
 ---
 layout: page
 title: projects
+seo_title: "Projects: ML Systems, Research & Full-Stack | Muhammad Anas Raza"
 permalink: /projects/
 description: "Each project starts with the problem it solves and the measured result. Every number links back to a paper, a DOI, or a public repository."
 nav: true

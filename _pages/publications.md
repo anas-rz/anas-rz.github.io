@@ -2,6 +2,7 @@
 layout: page
 permalink: /publications/
 title: publications
+seo_title: "Publications | Muhammad Anas Raza"
 description: "12 papers (7 first-author) with 250+ citations, including a Best Poster Award at IEEE IJCB 2024 and Q1 journals. Newest first."
 nav: true
 nav_order: 2
