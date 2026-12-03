@@ -3,12 +3,37 @@ github_users:
 
 repo_description_lines_max: 2
 
+# Rendered by _pages/repositories.md as native cards (no external image services).
+# Star and fork counts are fetched live from the GitHub API in the browser.
 github_repos:
-  - anas-rz/ForensiX
-  - anas-rz/attention-rs
-  - anas-rz/k3-node
-  - anas-rz/k3im
-  - anas-rz/keras-bio
-  - anas-rz/keras-sciml
-  - anas-rz/keras-climate
-  - anas-rz/k3-addons
+  - repo: anas-rz/ForensiX
+    language: Python
+    description: Media forensics platform with 41 models for deepfake images, video, cloned voices, and forged KYC documents behind one API.
+    docs: https://anas-rz.github.io/ForensiX/
+  - repo: anas-rz/attention-rs
+    language: Rust
+    description: 38+ attention mechanisms in pure Rust on candle, matching PyTorch on all 124 parity tests, with serving KV caches.
+    docs: https://anas-rz.github.io/attention-rs/
+  - repo: anas-rz/k3-node
+    language: Python
+    description: Graph neural networks for Keras 3 with the PyTorch Geometric API, running on TensorFlow, PyTorch, and JAX.
+    docs: https://anas-rz.github.io/k3-node/
+  - repo: anas-rz/k3im
+    language: Python
+    description: 50+ vision and spatiotemporal architectures for 1D, 2D, and 3D data on any Keras 3 backend.
+    docs: https://anas-rz.github.io/k3im
+  - repo: anas-rz/keras-bio
+    language: Python
+    description: Protein and DNA foundation models (ESM-2, ProtT5, DNABERT, HyenaDNA, ESMFold) in multi-backend Keras 3.
+    docs: https://anas-rz.github.io/keras-bio/
+  - repo: anas-rz/keras-sciml
+    language: Python
+    description: Fourier Neural Operators, DeepONet, PINN, and PINO with differentiable PDE operators for Keras 3.
+    docs: https://anas-rz.github.io/keras-sciml/
+  - repo: anas-rz/keras-climate
+    language: Python
+    description: Earth observation, climate forecasting, and nowcasting models, including NASA/IBM Prithvi, in Keras 3.
+    docs: https://anas-rz.github.io/keras-climate
+  - repo: anas-rz/k3-addons
+    language: Python
+    description: Extra layers, attention blocks, and losses for Keras 3 on TensorFlow, PyTorch, and JAX.
