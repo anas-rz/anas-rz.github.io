@@ -362,10 +362,88 @@ a {
 }
 
 /* Profile photo and side info */
+@property --ring-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes ring-spin {
+  to {
+    --ring-angle: 360deg;
+  }
+}
+
 .profile {
+  figure {
+    position: relative;
+    isolation: isolate;
+    padding: 4px;
+    border-radius: calc(var(--radius-lg) + 4px);
+    transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform 0.35s ease;
+    will-change: transform;
+
+    /* Rotating indigo-violet ring */
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: conic-gradient(from var(--ring-angle), #4338ca, #8b5cf6, #38bdf8, #a5b4fc, #4338ca);
+      animation: ring-spin 8s linear infinite;
+      z-index: -1;
+    }
+
+    /* Soft glow behind the ring */
+    &::after {
+      inset: 6%;
+      filter: blur(28px);
+      opacity: 0.35;
+      transition: opacity 0.35s ease;
+      z-index: -2;
+    }
+
+    &:hover::after {
+      opacity: 0.6;
+    }
+  }
+
   img {
+    display: block;
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-md);
+    transition:
+      transform 0.35s ease,
+      filter 0.35s ease;
+  }
+
+  figure:hover img {
+    transform: scale(1.015);
+    filter: saturate(1.12) brightness(1.04);
+  }
+
+  /* Light scan sweeping across the photo on hover */
+  picture {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 35%, rgba(165, 180, 252, 0.35) 48%, rgba(56, 189, 248, 0.25) 52%, transparent 65%);
+      transform: translateX(-120%);
+      pointer-events: none;
+    }
+  }
+
+  figure:hover picture::after {
+    transform: translateX(120%);
+    transition: transform 0.9s ease;
   }
 
   .more-info,
@@ -508,6 +586,15 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+  }
+
+  .profile figure::before,
+  .profile figure::after {
+    animation: none;
+  }
+
+  .profile figure {
+    transform: none !important;
   }
 }
 

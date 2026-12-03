@@ -6,15 +6,13 @@ subtitle: ML Systems &amp; Research Engineer · Ph.D. Candidate, Oakland Univers
 
 profile:
   align: right
-  image: prof_pic.jpg
+  image: prof_pic_future.jpg
   image_circular: false
   more_info: >
     <p class="mb-1 font-weight-bold" style="font-size: 0.95rem;">Rochester, MI</p>
     <p class="text-muted small mb-2">Oakland University</p>
     <div style="margin-top: 8px;">
-      <span style="background: rgba(16, 185, 129, 0.1); color: #059669; border: 1px solid rgba(16, 185, 129, 0.25); padding: 4px 10px; border-radius: 9999px; font-size: 0.76rem; font-weight: 600; display: inline-block;">
-        🟢 Open to ML Systems &amp; Research Roles
-      </span>
+      <span class="open-badge"><span class="pulse-dot"></span>Open to ML Systems &amp; Research Roles</span>
     </div>
 
 selected_papers: true
@@ -486,4 +484,57 @@ latest_posts:
     white-space: nowrap;
   }
   .milestones-list li::marker { color: var(--global-theme-color); }
+  .open-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 11px;
+    border-radius: 9999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--global-theme-color);
+    background: var(--accent-soft, rgba(67, 56, 202, 0.08));
+    border: 1px solid color-mix(in srgb, var(--global-theme-color) 30%, transparent);
+  }
+  .pulse-dot {
+    position: relative;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--global-theme-color);
+  }
+  .pulse-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--global-theme-color);
+    animation: pulse-ring 1.8s ease-out infinite;
+  }
+  @keyframes pulse-ring {
+    from { transform: scale(1); opacity: 0.6; }
+    to { transform: scale(2.8); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pulse-dot::after { animation: none; }
+  }
 </style>
+
+<script>
+  // Photo tilts gently toward the pointer (skipped for touch and reduced motion).
+  (function () {
+    var fig = document.querySelector(".profile figure");
+    if (!fig || !window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
+    fig.addEventListener("pointermove", function (e) {
+      var r = fig.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      fig.style.setProperty("--tilt-y", (x * 8).toFixed(2) + "deg");
+      fig.style.setProperty("--tilt-x", (-y * 8).toFixed(2) + "deg");
+    });
+    fig.addEventListener("pointerleave", function () {
+      fig.style.setProperty("--tilt-x", "0deg");
+      fig.style.setProperty("--tilt-y", "0deg");
+    });
+  })();
+</script>
