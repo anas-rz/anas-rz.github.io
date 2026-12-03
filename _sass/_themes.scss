@@ -201,6 +201,40 @@ html[data-theme-setting="light"] {
  * Portfolio design layer: typography, surfaces, and components
  ******************************************************************************/
 
+/* Self-hosted fonts (SIL Open Font License; files in assets/fonts). Served from
+   this site so ad blockers or networks that block Google Fonts can't drop them. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/Inter-normal-400-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/Fraunces-normal-400-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../fonts/Fraunces-italic-400-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("../fonts/JetBrainsMono-normal-400-500.woff2") format("woff2");
+}
+
 :root {
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-serif: "Fraunces", "Iowan Old Style", Georgia, serif;
@@ -499,4 +533,127 @@ input[type="search"] {
 .publications .links a:hover {
   border-color: var(--global-theme-color);
   color: var(--global-theme-color);
+}
+
+/* Publications: entry cards, venue badges, and icon buttons */
+.publications {
+  ol.bibliography {
+    padding-left: 0;
+
+    > li {
+      list-style: none;
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.85rem;
+      border: 1px solid var(--global-divider-color);
+      border-radius: var(--radius-lg);
+      background: var(--global-card-bg-color);
+      box-shadow: var(--shadow-sm);
+      transition:
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+
+      &:hover {
+        box-shadow: var(--shadow-md);
+        border-color: color-mix(in srgb, var(--global-theme-color) 30%, var(--global-divider-color));
+      }
+    }
+  }
+
+  .title {
+    font-weight: 650;
+    font-size: 1rem;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.2rem;
+  }
+
+  .author,
+  .periodical {
+    font-size: 0.88rem;
+    color: var(--global-text-color-light);
+  }
+
+  .abbr .badge {
+    border-radius: 8px !important;
+    padding: 0.5rem 0.3rem;
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.03em;
+    color: #ffffff;
+    background-color: var(--global-theme-color);
+
+    a,
+    div {
+      color: #ffffff !important;
+    }
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 0.6rem;
+
+    a.btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 !important;
+    }
+
+    a.btn::before {
+      font: var(--fa-font-solid);
+      font-size: 0.8em;
+    }
+
+    a[href*="doi.org"]::before {
+      content: "\f0c1"; /* link */
+    }
+
+    a[href*="arxiv.org"]::before {
+      content: "\f15c"; /* file-lines */
+    }
+
+    a.bibtex::before {
+      content: "\f10e"; /* quote-right */
+    }
+
+    a.abstract::before {
+      content: "\f036"; /* align-left */
+    }
+
+    a[href$=".pdf"]::before {
+      content: "\f1c1"; /* file-pdf */
+    }
+
+    a[href*="/projects/"] {
+      font-size: 0 !important;
+    }
+
+    a[href*="/projects/"]::before {
+      content: "\f542"; /* diagram-project */
+      font-size: 0.62rem;
+    }
+
+    a[href*="/projects/"]::after {
+      content: "Project page";
+      font-size: 0.72rem;
+    }
+
+    a.award {
+      background: #fef3c7;
+      border-color: #fcd34d !important;
+      color: #92400e !important;
+    }
+
+    a.award::before {
+      content: "\f091"; /* trophy */
+    }
+  }
+}
+
+html[data-theme="dark"] .publications .links a.award {
+  background: #3a2a0c;
+  border-color: #8a6a1f !important;
+  color: #fcd34d !important;
 }

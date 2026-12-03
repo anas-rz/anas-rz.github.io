@@ -1,9 +1,21 @@
-"AJP":
-  url: https://aapt.scitation.org/journal/ajp
-  color: "#00369f"
-
-"PhysRev":
-  url: https://journals.aps.org/
-
-"Vision":
-  color: "#009f36"
+# Venue badge colours for the publications page (keys match each entry's `abbr`).
+"QRS":
+  color: "#4338ca"
+"EASE":
+  color: "#be123c"
+"EMSE":
+  color: "#0f766e"
+"ICSC":
+  color: "#475569"
+"IJCB":
+  color: "#b45309"
+"BigData":
+  color: "#0369a1"
+"CVPRW":
+  color: "#1d4ed8"
+"Inf. Sci.":
+  color: "#7c3aed"
+"Sensors":
+  color: "#15803d"
+"ICAETA":
+  color: "#6b7280"
