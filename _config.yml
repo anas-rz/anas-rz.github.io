@@ -4,19 +4,19 @@
 
 title: blank # the website title (if blank, full name will be used instead)
 first_name: Muhammad Anas
-middle_name: 
+middle_name:
 last_name: Raza
 contact_note: >
   The best way to contact me is via email/Whatsapp. I am also available on LinkedIn and GitHub.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
   ML Systems & Research Engineer who turns research into fast, tested, production-ready systems. Author of timm.cpp (up to 25.8x faster cold start than PyTorch), ForensiX, and K3Node; 20+ PRs merged into Keras 3; 12 papers, 230+ citations, and an IEEE IJCB 2024 Best Poster Award.
-footer_text: 
+footer_text:
 keywords: Muhammad Anas Raza, ML systems engineer, research engineer, machine learning inference, C++, ggml, Keras 3, agentic AI, LLM agents, deepfake detection, media forensics, graph neural networks # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: ⚛️ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
 url: anas-rz.github.io # the base hostname & protocol for your site
-baseurl:  # the subpath of your site, e.g. /blog/. Leave blank for root
+baseurl: # the subpath of your site, e.g. /blog/. Leave blank for root
 last_updated: false # set to true if you want to display last updated in the footer
 impressum_path: # set to path to include impressum link in the footer, use the same path as permalink in a page, helps to conform with EU GDPR
 back_to_top: true # set to false to disable the back to top button

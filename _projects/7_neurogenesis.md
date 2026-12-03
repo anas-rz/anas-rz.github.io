@@ -7,8 +7,10 @@ category: "Research"
 related_publications: true
 ---
 
+<!-- prettier-ignore-start -->
 > **At a glance:** Neural architecture search that forms and tests hypotheses instead of sampling blindly. Across 8 real datasets, it **matches or beats hand-crafted models and AutoML tools** (AutoKeras, AutoTS) while cutting search time sharply.
 {: .block-tip }
+<!-- prettier-ignore-end -->
 
 **Stack:** Python, PyTorch, LLMs, AutoML, Neural Architecture Search (NAS)  
 **Venue:** IEEE International Conference on Software Quality, Reliability and Security (QRS 2026)  

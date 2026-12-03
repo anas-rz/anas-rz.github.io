@@ -7,8 +7,10 @@ category: "ML Systems"
 related_publications: false
 ---
 
+<!-- prettier-ignore-start -->
 > **At a glance:** Biology's best foundation models are written for one framework. Keras-Bio runs them on TensorFlow, PyTorch, and JAX through a single Keras 3 API, with pretrained checkpoints and parity tests.
 {: .block-tip }
+<!-- prettier-ignore-end -->
 
 **Stack:** Python, Keras 3, TensorFlow, PyTorch, JAX, Hugging Face  
 **Code:** [github.com/anas-rz/keras-bio](https://github.com/anas-rz/keras-bio)

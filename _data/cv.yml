@@ -1,22 +1,18 @@
 cv:
   name: Muhammad Anas Raza
-  label: Ph.D. Candidate & ML Systems / Research Engineer
+  headline: ML Systems & Research Engineer · Ph.D. Candidate
   email: memanasraza@gmail.com
   location: Rochester, Michigan
-  summary: ML Systems and Research Engineer with 5+ years of research and industry experience turning ML research into fast, tested, production-ready systems. Author of 12 papers (7 first-author, 230+ citations) and winner of the IEEE IJCB 2024 Best Poster Award; 20+ pull requests merged into Keras 3. Built timm.cpp (106 vision models in C++, up to 25.8x faster cold start than PyTorch), ForensiX (open-source media forensics platform with 41 models), attention-rs (38+ attention mechanisms in Rust with PyTorch parity), and multi-backend libraries for graphs, vision, biology, and scientific ML (K3Node, K3IM, Keras-Bio, Keras-SciML, Keras-Climate).
   social_networks:
     - network: LinkedIn
       username: memanasraza
     - network: GitHub
       username: anas-rz
 
-  address:
-    city: Rochester
-    region: Michigan
-    postalCode: "48326"
-    countryCode: US
-
   sections:
+    Summary:
+      - bullet: "ML Systems and Research Engineer with 5+ years of research and industry experience turning ML research into fast, tested, production-ready systems. Author of 12 papers (7 first-author, 230+ citations) and winner of the IEEE IJCB 2024 Best Poster Award; 20+ pull requests merged into Keras 3. Built timm.cpp (106 vision models in C++, up to 25.8x faster cold start than PyTorch), ForensiX (open-source media forensics platform with 41 models), attention-rs (38+ attention mechanisms in Rust with PyTorch parity), and multi-backend libraries for graphs, vision, biology, and scientific ML (K3Node, K3IM, Keras-Bio, Keras-SciML, Keras-Climate)."
+
     Education:
       - institution: Oakland University
         location: Rochester, MI
@@ -41,7 +37,7 @@ cv:
         position: Graduate Research & Teaching Assistant
         location: Rochester, MI
         start_date: 2022-05
-        end_date: Present
+        end_date: present
         summary: "Conduct advanced research in ML systems, agentic AI, and software reliability, while mentoring students and assisting graduate courses."
         highlights:
           - "ML Systems & C++ Inference: Spearheading timm.cpp, a zero-Python C++17 inference engine running 106 PyTorch/timm architectures via ggml/GGUF, achieving up to 25.8x faster cold-start latency via zero-copy POSIX mmap and 3.4x-5.8x weight reduction with calibrated quantization."
@@ -64,21 +60,17 @@ cv:
           - "Telemetry Dashboards: Containerized InfluxDB time-series storage and Grafana visualization dashboards with Docker Compose on Linux."
 
     Honors and Awards:
-      - title: Best Poster Award
+      - name: Best Poster Award
+        title: Best Poster Award
         issuer: IEEE International Joint Conference on Biometrics (IJCB)
         date: 2024-09
         summary: "Awarded for RuleBoost: A Neuro-Symbolic Framework for Robust Deepfake Detection."
 
     Certifications & Personal Development:
-      - title: AWS Certified Solutions Architect - Associate (SAA-C03)
-        issuer: Amazon Web Services
-        date: In Progress
-        summary: "Completed AWS SAA-C03 Certification Essentials along with comprehensive compute, networking (VPC), IAM, storage, and serverless modules."
-
-      - title: Multi-Cloud, Kubernetes & Infrastructure Training
-        issuer: Pluralsight
-        date: 2024-2026
-        summary: "Completed 13 courses and 21 hands-on labs covering AWS (SageMaker, Lambda, S3, EC2), Kubernetes (kubeadm v1.27, kubectl, EKS, AKS, GKE), Terraform (IaC), and Rust fundamentals."
+      - label: AWS Solutions Architect – Associate (SAA-C03)
+        details: "In progress. Completed the SAA-C03 Certification Essentials course plus AWS compute, networking (VPC), IAM, storage, and serverless modules."
+      - label: Pluralsight (2024–2026)
+        details: "13 courses and 21 hands-on labs covering AWS (SageMaker, Lambda, S3, EC2), Kubernetes (kubeadm v1.27, kubectl, EKS, AKS, GKE), Terraform, and Rust."
 
     Skills:
       - name: Programming Languages
@@ -112,12 +104,12 @@ cv:
         keywords: "Node.js, Express, React 19, React Native, Expo SDK 53, Flutter, Apollo Server / Client, GraphQL (Subscriptions / WebSockets), MongoDB & Mongoose Aggregations, REST APIs, Tailwind CSS v4"
 
     Languages:
-      - language: English
-        fluency: Fluent
-      - language: Urdu
-        fluency: Native
-      - language: Punjabi
-        fluency: Native
+      - name: English
+        summary: Fluent
+      - name: Urdu
+        summary: Native
+      - name: Punjabi
+        summary: Native
 
     Projects:
       - name: "timm.cpp: Vision Model Inference in C++"
@@ -125,42 +117,42 @@ cv:
         highlights:
           - "Stack: C++17, ggml, GGUF, PyTorch, CMake, Docker, CUDA, Metal, Vulkan"
         start_date: 2026-01
-        end_date: Present
+        end_date: present
 
       - name: "ForensiX: End-to-End Media Forensics Platform"
         summary: "Open-source platform (MIT, ~38K lines of Python) with 41 models for deepfake images, video, cloned voices, and forged KYC documents behind one API, REST endpoint, and live WebSocket streams. C2PA provenance with soft-binding, split-conformal calibration with an explicit unsure verdict, in-browser personal face and voice detectors (0.989 AUC on SDFVD face swaps), HMAC-signed evidence reports, fairness audits, and one-command deployment to AWS, Google Cloud, and Azure. Benchmarked on 12 public benchmarks with 95% confidence intervals; 250+ automated tests."
         highlights:
           - "Link: https://github.com/anas-rz/ForensiX"
         start_date: 2026-09
-        end_date: Present
+        end_date: present
 
       - name: "attention-rs: Attention Mechanisms in Rust"
         summary: "Rust crate (~17K lines) on candle with 38+ attention mechanisms (GQA, multi-latent, Native Sparse Attention, Gated DeltaNet, AlphaFold2 Evoformer, IPA) matching PyTorch on 124/124 parity tests (~1e-7). Serving KV caches, paged KV pool, CUDA FlashAttention-2, Metal SDPA, and a zero-copy PyTorch-to-Rust bridge; causal linear attention 13.9x faster than PyTorch on CPU; 170 tests."
         highlights:
           - "Link: https://github.com/anas-rz/attention-rs"
         start_date: 2026-11
-        end_date: Present
+        end_date: present
 
       - name: "K3Node: Multi-Backend Graph Neural Networks"
         summary: "Next-generation GNN library with 100% public API parity with PyTorch Geometric (PyG), executable across TensorFlow, PyTorch, and JAX. Implemented 65+ conv layers, 26 aggregations, 31 pooling operators, 5 pre-trained Foundation Models (GraphMAE2, Graphormer, GraphGPS, GROVER, Mole-BERT), and 700+ unit tests per backend."
         highlights:
           - "Link: https://github.com/anas-rz/k3-node"
         start_date: 2024-01
-        end_date: Present
+        end_date: present
 
       - name: "K3IM: Keras 3 Image Models Zoo"
         summary: "Open-source deep learning library providing 50+ modern vision and spatiotemporal architectures across 1D, 2D, and 3D data modalities with cross-backend support on TensorFlow, PyTorch, and JAX. Features hand-implemented ViTs, Swin, ConvMixer, gMLP, and MLP-Mixer."
         highlights:
           - "Link: https://github.com/anas-rz/k3im"
         start_date: 2023-12
-        end_date: Present
+        end_date: present
 
       - name: "Keras-Climate: Earth Observation & Climate Modeling"
         summary: "Open-source multi-backend framework for remote sensing, climate forecasting, and Earth observation. Implemented 4-band UNet and SegFormer, PatchTST for multivariate forecasting, ConvLSTMNowcaster, and the NASA/IBM Prithvi geospatial foundation model."
         highlights:
           - "Link: https://github.com/anas-rz/keras-climate"
         start_date: 2026-01
-        end_date: Present
+        end_date: present
 
       - name: "Keras-Bio: Biological Foundation Models"
         summary: "Multi-backend library with 5 model families (ESM-2, ProtT5, DNABERT, HyenaDNA, ESMFold), including SE(3) rigid-frame geometry, Invariant Point Attention, checkpoint converters, parity tests, and a 3-backend CI matrix."

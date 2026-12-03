@@ -7,8 +7,10 @@ category: "ML Systems"
 related_publications: false
 ---
 
+<!-- prettier-ignore-start -->
 > **At a glance:** Write a graph neural network once and run it on TensorFlow, PyTorch, or JAX, with the same API as PyTorch Geometric and **700+ tests per backend**.
 {: .block-tip }
+<!-- prettier-ignore-end -->
 
 **Stack:** Keras 3, PyTorch, TensorFlow, JAX, Python  
 **Code:** [github.com/anas-rz/k3-node](https://github.com/anas-rz/k3-node)

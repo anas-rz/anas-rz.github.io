@@ -7,8 +7,10 @@ category: "Full-Stack"
 related_publications: false
 ---
 
+<!-- prettier-ignore-start -->
 > **At a glance:** Runs a medical store's daily operations: sales, invoicing, stock, customer credit, and revenue reporting, with images on AWS S3 and five levels of access control.
 {: .block-tip }
+<!-- prettier-ignore-end -->
 
 **Stack:** Node.js, Express, Apollo Server Express, GraphQL, MongoDB, Mongoose, AWS SDK v3 (S3 streaming), Cloudinary, JWT, RBAC
 

@@ -7,8 +7,10 @@ category: "ML Systems"
 related_publications: false
 ---
 
+<!-- prettier-ignore-start -->
 > **At a glance:** Neural operators and physics-informed networks for Keras 3, so a scientific ML model is written once and runs on TensorFlow, PyTorch, or JAX.
 {: .block-tip }
+<!-- prettier-ignore-end -->
 
 **Stack:** Python, Keras 3, TensorFlow, PyTorch, JAX, NumPy  
 **Code:** [github.com/anas-rz/keras-sciml](https://github.com/anas-rz/keras-sciml)

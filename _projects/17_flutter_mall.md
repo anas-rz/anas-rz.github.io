@@ -7,8 +7,10 @@ category: "Full-Stack"
 related_publications: false
 ---
 
+<!-- prettier-ignore-start -->
 > **At a glance:** One mobile app serving three kinds of users (the mall, its shops, and their customers), each with their own workflows, in two languages.
 {: .block-tip }
+<!-- prettier-ignore-end -->
 
 **Stack:** Flutter SDK, Dart, Provider (state management), ARB localization (`intl`), Image Picker
 

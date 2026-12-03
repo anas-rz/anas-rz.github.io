@@ -7,8 +7,10 @@ category: "ML Systems"
 related_publications: false
 ---
 
+<!-- prettier-ignore-start -->
 > **At a glance:** Satellite segmentation, long-range climate forecasting, radar nowcasting, and the NASA/IBM Prithvi foundation model, all in one Keras 3 library that runs on PyTorch, TensorFlow, or JAX.
 {: .block-tip }
+<!-- prettier-ignore-end -->
 
 **Stack:** Keras 3, PyTorch, TensorFlow, JAX, Python  
 **Code:** [github.com/anas-rz/keras-climate](https://github.com/anas-rz/keras-climate) · **Docs:** [anas-rz.github.io/keras-climate](https://anas-rz.github.io/keras-climate/)

@@ -23,8 +23,7 @@ related_publications: false
 
 ## Key Modules
 
-* **Attention Blocks:** MobileViT Attention, CBAM (Convolutional Block Attention Module), Efficient Channel Attention (ECA), and Squeeze-and-Excitation.
-* **Specialized Layers:** Parity-matched adaptive pooling layers (`AdaptiveAvgPool1D/2D/3D`, `AdaptiveMaxPool1D/2D/3D`), DropPath / Stochastic Depth, and Spectral Normalization.
-* **Loss Functions & Metrics:** Generalized IoU (GIoU), Complete IoU (CIoU), Sigmoid Focal Cross-Entropy, and Triplet Margin Loss with online hard-negative mining.
-* **Parity & Tests:** Cross-backend numerical parity suites verified on CPU and GPU against reference PyTorch and TensorFlow implementations.
-
+- **Attention Blocks:** MobileViT Attention, CBAM (Convolutional Block Attention Module), Efficient Channel Attention (ECA), and Squeeze-and-Excitation.
+- **Specialized Layers:** Parity-matched adaptive pooling layers (`AdaptiveAvgPool1D/2D/3D`, `AdaptiveMaxPool1D/2D/3D`), DropPath / Stochastic Depth, and Spectral Normalization.
+- **Loss Functions & Metrics:** Generalized IoU (GIoU), Complete IoU (CIoU), Sigmoid Focal Cross-Entropy, and Triplet Margin Loss with online hard-negative mining.
+- **Parity & Tests:** Cross-backend numerical parity suites verified on CPU and GPU against reference PyTorch and TensorFlow implementations.

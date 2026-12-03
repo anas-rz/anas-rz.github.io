@@ -7,8 +7,10 @@ category: "Research"
 related_publications: true
 ---
 
+<!-- prettier-ignore-start -->
 > **At a glance:** Describe a multi-agent system in plain English and get working code. **82.75% Pass@1** on agentic systems from the literature and **72.58%** on GitHub systems, beating zero-shot and one-shot baselines.
 {: .block-tip }
+<!-- prettier-ignore-end -->
 
 **Stack:** Python, LLM agents, AST parsing and validation, multi-stage testing  
 **Venue:** IEEE International Conference on Software Quality, Reliability and Security (QRS 2026)  

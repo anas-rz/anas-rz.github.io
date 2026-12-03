@@ -8,8 +8,10 @@ category: "ML Systems"
 related_publications: false
 ---
 
+<!-- prettier-ignore-start -->
 > **At a glance:** **50+ vision architectures** for signals, images, volumes, and video. Pick a model and pick a backend; the code does not change.
 {: .block-tip }
+<!-- prettier-ignore-end -->
 
 **Stack:** Keras 3, PyTorch, TensorFlow, JAX, Python  
 **Code:** [github.com/anas-rz/k3im](https://github.com/anas-rz/k3im)

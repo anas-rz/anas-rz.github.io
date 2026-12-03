@@ -7,8 +7,10 @@ category: "ML Systems"
 related_publications: false
 ---
 
+<!-- prettier-ignore-start -->
 > **At a glance:** Implementations of 38+ attention mechanisms in Rust, from Llama-style GQA to DeepSeek's multi-latent attention and AlphaFold2's Evoformer. All of them match PyTorch on **124 of 124 parity tests** (differences around 1e-7), and causal linear attention runs **13.9× faster than PyTorch on CPU**.
 {: .block-tip }
+<!-- prettier-ignore-end -->
 
 **Stack:** Rust (2024 edition), candle, CUDA FlashAttention-2, Apple Metal, safetensors, Python, PyTorch  
 **Code:** [github.com/anas-rz/attention-rs](https://github.com/anas-rz/attention-rs) · **Docs:** [anas-rz.github.io/attention-rs](https://anas-rz.github.io/attention-rs/)  

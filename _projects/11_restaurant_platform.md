@@ -7,8 +7,10 @@ category: "Full-Stack"
 related_publications: false
 ---
 
+<!-- prettier-ignore-start -->
 > **At a glance:** Four connected apps (backend, web, customer mobile, manager mobile) that push new orders to the kitchen in **under a second**, with role-based security and English/Urdu support.
 {: .block-tip }
+<!-- prettier-ignore-end -->
 
 **Stack:** Node.js, Express, Apollo Server 4, GraphQL, WebSockets (`graphql-ws`), MongoDB, React 19, Vite, Tailwind CSS v4, React Native, Expo SDK 53, TypeScript, Apollo Client, Cloudinary, JWT, RBAC
 

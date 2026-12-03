@@ -7,8 +7,10 @@ category: "Research"
 related_publications: true
 ---
 
+<!-- prettier-ignore-start -->
 > **At a glance:** A **Best Poster Award** (IEEE IJCB 2024), a **129-citation** CVPR Workshops paper, and a Q1 journal paper. These detectors were benchmarked on **100K+ videos** across DFDC, FaceForensics++, FakeAVCeleb, Celeb-DF, and World Leaders.
 {: .block-tip }
+<!-- prettier-ignore-end -->
 
 **Stack:** PyTorch, TensorFlow, Vision Transformers, MLP-Mixer, gMLP, FNet, audio-visual fusion, neuro-symbolic AI
 

@@ -7,8 +7,10 @@ category: "Research"
 related_publications: true
 ---
 
+<!-- prettier-ignore-start -->
 > **At a glance:** Catches server anomalies without labelled incidents: **99.88% precision, 99.73% recall, and 99.81% F1** on real-world server telemetry.
 {: .block-tip }
+<!-- prettier-ignore-end -->
 
 **Stack:** Python, PyTorch, MLP-Mixer, time-series processing, AIOps  
 **Venue:** 5th Intelligent Cybersecurity Conference (ICSC 2025)  
@@ -27,12 +29,12 @@ Server telemetry (CPU, memory, I/O, network) is high-dimensional and full of cor
 
 ## Results (real-world server telemetry)
 
-| Model | F1-score |
-|---|---|
+| Model                | F1-score   |
+| -------------------- | ---------- |
 | **DeepTrAnS (mine)** | **99.81%** |
-| TranAD | 96.04% |
-| DAGMM | 93.99% |
-| OmniAnomaly | 90.36% |
-| MERLIN | 38.42% |
+| TranAD               | 96.04%     |
+| DAGMM                | 93.99%     |
+| OmniAnomaly          | 90.36%     |
+| MERLIN               | 38.42%     |
 
 DeepTrAnS also reached **99.88% precision**, **99.73% recall**, and **99.86% AUC**.

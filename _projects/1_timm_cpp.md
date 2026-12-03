@@ -7,8 +7,10 @@ category: "ML Systems"
 related_publications: false
 ---
 
+<!-- prettier-ignore-start -->
 > **At a glance:** Up to **25.8× faster cold start** than PyTorch, **3.4–5.8× smaller** weights, and **106 architectures** verified to cosine similarity ≥ 0.999997, with no Python at runtime.
 {: .block-tip }
+<!-- prettier-ignore-end -->
 
 **Stack:** C++17, ggml, GGUF, PyTorch, Python, timm, CMake, Docker, CUDA, Metal, Vulkan  
 **Status:** In active development; a tool paper on serverless vision inference is in preparation.
@@ -30,14 +32,14 @@ Serverless functions and edge devices pay for every millisecond of start-up and 
 
 ## Results
 
-| Metric | Result |
-|---|---|
-| Cold start, LeViT | **95 ms** vs. 2,453 ms in PyTorch |
-| Cold start, ResNet-18 | **99 ms** vs. 1,667 ms in PyTorch |
-| Best cold-start speedup | **25.8×** (zero-copy POSIX `mmap`) |
-| Weight compression | **3.4× (Q8_0) to 5.8× (Q4_0)**; ResNet-50 goes from 97 MB to 14–24 MB |
-| Agreement with F32 after quantization | **98%+** |
-| Numerical parity with PyTorch | mean cosine similarity **≥ 0.999997** |
+| Metric                                | Result                                                                |
+| ------------------------------------- | --------------------------------------------------------------------- |
+| Cold start, LeViT                     | **95 ms** vs. 2,453 ms in PyTorch                                     |
+| Cold start, ResNet-18                 | **99 ms** vs. 1,667 ms in PyTorch                                     |
+| Best cold-start speedup               | **25.8×** (zero-copy POSIX `mmap`)                                    |
+| Weight compression                    | **3.4× (Q8_0) to 5.8× (Q4_0)**; ResNet-50 goes from 97 MB to 14–24 MB |
+| Agreement with F32 after quantization | **98%+**                                                              |
+| Numerical parity with PyTorch         | mean cosine similarity **≥ 0.999997**                                 |
 
 ## Who it's for
 

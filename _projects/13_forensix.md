@@ -7,8 +7,10 @@ category: "ML Systems"
 related_publications: false
 ---
 
+<!-- prettier-ignore-start -->
 > **At a glance:** Detects deepfakes, voice clones, face swaps, and forged KYC documents, and turns the result into a decision a fraud team can act on: calibrated, audited for fairness, checked for provenance, and exported as a signed report.
 {: .block-tip }
+<!-- prettier-ignore-end -->
 
 **Stack:** Python, PyTorch, Hugging Face Transformers, timm, OpenCV, MediaPipe, FastAPI, WebSockets, C2PA, AudioSeal, PEFT/LoRA, WebGPU/WASM, Redis, Prometheus, OpenTelemetry, Docker, Kubernetes, GitHub Actions, AWS, Google Cloud, Azure  
 **Code:** [github.com/anas-rz/ForensiX](https://github.com/anas-rz/ForensiX) · **Docs:** [anas-rz.github.io/ForensiX](https://anas-rz.github.io/ForensiX/) · **Try it:** [Colab notebook](https://colab.research.google.com/github/anas-rz/ForensiX/blob/main/notebooks/ForensiX_Get_Started.ipynb) · MIT license  
@@ -43,14 +45,14 @@ forensix.load(name).predict(file)   # or POST /v1/detect, WS /v1/stream/audio
 
 All 41 models are measured on **12 public benchmarks (43 results)** with 95% confidence intervals, recomputed from raw per-item scores.
 
-| Task | Benchmark | Best result |
-|---|---|---|
-| Video face swaps | SDFVD, 106 clips | **AUC 0.956** [0.919, 0.983] |
-| Cloned and synthetic speech | ASVspoof 2019 LA, 2,001 trials | **EER 0.0%** [0.0, 0.2] |
-| Personal face model, trained on real media only | SDFVD, 53 people | **AUC 0.989**; catches 100% of face swaps at a 5% false-alarm rate |
-| Spoofing-aware speaker verification | ASVspoof 2019 LA, 102,579 trials | **SASV-EER 1.9%** |
-| Pixel-level splice localization | ForensiX splice suite | **0.973 pixel AUC**, 19 ms per image |
-| Forged KYC PDFs | ForensiX structural PDF suite | **AUC 1.000**, 0.4 ms per PDF |
+| Task                                            | Benchmark                        | Best result                                                        |
+| ----------------------------------------------- | -------------------------------- | ------------------------------------------------------------------ |
+| Video face swaps                                | SDFVD, 106 clips                 | **AUC 0.956** [0.919, 0.983]                                       |
+| Cloned and synthetic speech                     | ASVspoof 2019 LA, 2,001 trials   | **EER 0.0%** [0.0, 0.2]                                            |
+| Personal face model, trained on real media only | SDFVD, 53 people                 | **AUC 0.989**; catches 100% of face swaps at a 5% false-alarm rate |
+| Spoofing-aware speaker verification             | ASVspoof 2019 LA, 102,579 trials | **SASV-EER 1.9%**                                                  |
+| Pixel-level splice localization                 | ForensiX splice suite            | **0.973 pixel AUC**, 19 ms per image                               |
+| Forged KYC PDFs                                 | ForensiX structural PDF suite    | **AUC 1.000**, 0.4 ms per PDF                                      |
 
 The leaderboard also reports where detectors fall short, such as a high false-alarm rate before calibration. **250+ automated tests**, a documentation site, and a Colab notebook ship with the code.
 

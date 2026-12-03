@@ -7,8 +7,10 @@ category: "Research"
 related_publications: true
 ---
 
+<!-- prettier-ignore-start -->
 > **At a glance:** Points to **the exact node** that causes a deep learning bug, with **81.54% accuracy**, better than every baseline fault-localization method tested. Published in a Q1 journal.
 {: .block-tip }
+<!-- prettier-ignore-end -->
 
 **Stack:** Python, Graph Neural Networks, PyTorch Geometric, AST analysis  
 **Journal:** Empirical Software Engineering (Q1), 30(5):119, 2025  
@@ -27,8 +29,8 @@ Bugs in deep learning code rarely crash. They show up as shape mismatches, silen
 
 ## Results (152 sequence models, buggy and patched)
 
-| Task | Result |
-|---|---|
-| Bug identification | **89.46% AUC**, **81.34% F1** |
-| Graph-based feature inspection | **91.19% accuracy**, **89.68% F1** |
-| Finding the faulty node | **81.54% accuracy**, **79.98% F1**; better than all baseline fault-localization methods |
+| Task                           | Result                                                                                  |
+| ------------------------------ | --------------------------------------------------------------------------------------- |
+| Bug identification             | **89.46% AUC**, **81.34% F1**                                                           |
+| Graph-based feature inspection | **91.19% accuracy**, **89.68% F1**                                                      |
+| Finding the faulty node        | **81.54% accuracy**, **79.98% F1**; better than all baseline fault-localization methods |
