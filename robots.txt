@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: anas-rz.github.io/sitemap.xml
+Sitemap: https://anas-rz.github.io/sitemap.xml
