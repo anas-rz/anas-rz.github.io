@@ -112,7 +112,7 @@ analytics:
   openpanel: # your Openpanel analytics client ID (format: XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX)
 
 # For Google Search Console, see https://support.google.com/webmasters/answer/9008080?hl=en#meta_tag_verification&zippy=%2Chtml-tag
-google_site_verification: TODO-paste-google-site-verification-id # TODO: replace with the content value of the google-site-verification meta tag from Google Search Console
+google_site_verification: google-site-verification=gBNY4LJb9dtBMI3fZY-5Y8CZY_cU0fGTV6ivlDhu518 # TODO: replace with the content value of the google-site-verification meta tag from Google Search Console
 bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 
 # -----------------------------------------------------------------------------
