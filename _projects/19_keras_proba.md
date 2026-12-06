@@ -64,3 +64,5 @@ One notebook adds probabilistic forecasts to a **pre-trained FourCastNet** globa
 ## Related work
 
 Part of my multi-backend Keras 3 ecosystem with [K3Node](../2_k3node/), [K3IM](../3_k3im/), [Keras-Bio](../14_keras_bio/), and [Keras-SciML](../15_keras_sciml/). [ForensiX](../13_forensix/) uses conformal calibration for its detectors too.
+
+This project is part of my work on [reliable machine learning](../../reliable-ml/): uncertainty quantification, calibration, testing, and debugging of ML systems.

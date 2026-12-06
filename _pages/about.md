@@ -2,7 +2,7 @@
 layout: about
 title: about
 seo_title: "Muhammad Anas Raza | ML Systems & Research Engineer"
-description: "Muhammad Anas Raza is an ML systems and research engineer and Ph.D. candidate at Oakland University who builds fast, tested ML systems: timm.cpp, ForensiX, and Keras 3 libraries."
+description: "Muhammad Anas Raza is an ML systems and research engineer and Ph.D. candidate at Oakland University working on reliable ML, uncertainty quantification, and fast inference."
 permalink: /
 subtitle: ML Systems &amp; Research Engineer · Ph.D. Candidate, Oakland University
 
@@ -38,6 +38,7 @@ latest_posts:
     I am a <strong>Ph.D. candidate in Computer Science &amp; Informatics at Oakland University</strong> with 5+ years of research and industry experience.
     I wrote <strong>timm.cpp</strong>, a C++ engine that loads 106 vision models <strong>up to 25.8× faster</strong> than PyTorch.
     I have <strong>20+ pull requests merged into Keras 3</strong>, and my papers have <strong>250+ citations</strong>, including an <strong>IEEE IJCB 2024 Best Poster Award</strong>.
+    My focus is <a href="{{ '/reliable-ml/' | relative_url }}"><strong>reliable machine learning</strong></a>: models that report calibrated uncertainty, pass numerical parity tests, and can be debugged automatically when they fail.
   </p>
   <div class="cta-row">
     <a class="cta-btn cta-primary" href="mailto:{{ site.data.socials.email }}?subject=Role%20inquiry%20from%20your%20portfolio"><i class="fa-solid fa-envelope mr-1"></i> Start a conversation</a>
@@ -547,6 +548,7 @@ latest_posts:
     "@type": "Person",
     "@id": "{{ site.url }}/#person",
     "name": "Muhammad Anas Raza",
+    "alternateName": ["Mohammad Anas Raza", "Muhammed Anas Raza", "Mohammed Anas Raza", "Anas Raza", "M. A. Raza", "M. Anas Raza"],
     "givenName": "Muhammad Anas",
     "familyName": "Raza",
     "jobTitle": "ML Systems & Research Engineer",
@@ -562,7 +564,25 @@ latest_posts:
       { "@type": "Occupation", "name": "ML Systems & Research Engineer" },
       { "@type": "Occupation", "name": "PhD Candidate in Computer Science and Informatics, Oakland University" }
     ],
-    "knowsAbout": ["Machine learning systems", "ML inference", "LLM agents", "Deepfake detection", "Graph neural networks", "Keras 3", "C++", "Rust"],
+    "knowsAbout": [
+      "Reliable machine learning",
+      "Uncertainty quantification",
+      "Model calibration",
+      "Conformal prediction",
+      "Bayesian deep learning",
+      "Testing machine learning systems",
+      "Fault localization in deep learning",
+      "Automated program repair",
+      "Machine learning systems",
+      "ML inference",
+      "LLM agents",
+      "Deepfake detection",
+      "Anomaly detection",
+      "Graph neural networks",
+      "Keras 3",
+      "C++",
+      "Rust"
+    ],
     "sameAs": [
       "https://github.com/{{ site.data.socials.github_username }}",
       "https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}",

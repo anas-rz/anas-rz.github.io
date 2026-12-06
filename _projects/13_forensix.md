@@ -59,3 +59,5 @@ The leaderboard also reports where detectors fall short, such as a high false-al
 ## Why it matters
 
 ForensiX builds on my peer-reviewed deepfake research ([RuleBoost, Multimodaltrace, and HolisticDFD](../9_ruleboost_deepfake/)). It takes that research to a system that a KYC, fraud, or trust & safety team can run on its own infrastructure.
+
+This project is part of my work on [reliable machine learning](../../reliable-ml/): uncertainty quantification, calibration, testing, and debugging of ML systems.

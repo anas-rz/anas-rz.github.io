@@ -34,3 +34,5 @@ Bugs in deep learning code rarely crash. They show up as shape mismatches, silen
 | Bug identification             | **89.46% AUC**, **81.34% F1**                                                           |
 | Graph-based feature inspection | **91.19% accuracy**, **89.68% F1**                                                      |
 | Finding the faulty node        | **81.54% accuracy**, **79.98% F1**; better than all baseline fault-localization methods |
+
+This project is part of my work on [reliable machine learning](../../reliable-ml/): uncertainty quantification, calibration, testing, and debugging of ML systems.
