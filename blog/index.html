@@ -1,0 +1,311 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta name="google-site-verification" content="RXnhTtiPhUtnJEQEO_UzWLo_rZDrMnFT1_TrdTbHgac"> <meta http-equiv="Permissions-Policy" content="interest-cohort=()"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title>Blog: Reliable ML, Uncertainty &amp; ML Systems | Muhammad Anas Raza</title> <meta name="author" content="Muhammad Anas Raza"> <meta name="description" content="Practical notes on reliable machine learning: uncertainty quantification, calibration, conformal prediction, ML testing, and fast inference."> <meta name="keywords" content="Muhammad Anas Raza, Mohammad Anas Raza, Anas Raza, reliable machine learning, ML reliability, uncertainty quantification, model calibration, conformal prediction, ML testing, ML systems engineer, research engineer, machine learning inference, C++, ggml, Keras 3, agentic AI, LLM agents, deepfake detection, media forensics, graph neural networks"> <meta property="og:site_name" content="Muhammad Anas Raza"> <meta property="og:type" content="website"> <meta property="og:title" content="Blog: Reliable ML, Uncertainty &amp; ML Systems | Muhammad Anas Raza"> <meta property="og:url" content="https://anas-rz.github.io/blog/"> <meta property="og:description" content="Practical notes on reliable machine learning: uncertainty quantification, calibration, conformal prediction, ML testing, and fast inference."> <meta property="og:image" content="https://anas-rz.github.io/assets/img/prof_pic_future.jpg"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Blog: Reliable ML, Uncertainty &amp; ML Systems | Muhammad Anas Raza"> <meta name="twitter:description" content="Practical notes on reliable machine learning: uncertainty quantification, calibration, conformal prediction, ML testing, and fast inference."> <meta name="twitter:image" content="https://anas-rz.github.io/assets/img/prof_pic_future.jpg"> <script type="application/ld+json">
+    {
+        "author":
+        {
+            "@type": "Person",
+            "name": "Muhammad Anas Raza"
+        },
+        "url": "https://anas-rz.github.io/blog/index.html",
+        "@type": "WebSite",
+        "description": "Practical notes on reliable machine learning: uncertainty quantification, calibration, conformal prediction, ML testing, and fast inference.",
+        "headline": "Blog: Reliable ML, Uncertainty & ML Systems | Muhammad Anas Raza",
+        
+        "sameAs": [null,"https://scholar.google.com/citations?user=t6CivfwAAAAJ","https://wa.me/12487596730","https://github.com/anas-rz","https://www.linkedin.com/in/memanasraza"],
+        
+        "name": "Muhammad Anas Raza",
+        "@context": "https://schema.org"
+    }
+  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=f0b101217084a90093badfe99ff9a7d1"> <link rel="canonical" href="https://anas-rz.github.io/blog/"> <script src="/assets/js/theme.js?v=7af685e2ba20b37fef545c97b8064050"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Muhammad Anas</span> Raza </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">projects </a> </li> <li class="nav-item "> <a class="nav-link" href="/repositories/">repositories </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item active"> <a class="nav-link" href="/blog/">blog <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/personal/">personal </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">blog</h1> <p class="post-description">Practical notes on reliable machine learning: uncertainty quantification, calibration, conformal prediction, ML testing, and fast inference.</p> </header> <article> <div class="blog-list"> <a class="blog-card" href="/reliable-ml/"> <h3>Reliable Machine Learning: How I Make ML Systems Trustworthy in Production</h3> <p>How I make machine learning reliable in production: uncertainty quantification, calibration, conformal prediction, numerical parity testing, ML bug localization and repair, robustness and fairness audits.</p> <span class="blog-meta"><i class="fa-regular fa-calendar"></i> December 5, 2026  ·  4 min read</span> </a> <a class="blog-card" href="/blog/2026/conformal-prediction-keras/"> <h3>Conformal Prediction in Keras: Error Bars With a Guarantee</h3> <p>Add prediction intervals and prediction sets with guaranteed coverage to any trained Keras 3 model in a few lines, without retraining, using split conformal prediction and keras-proba.</p> <span class="blog-meta"><i class="fa-regular fa-calendar"></i> December 5, 2026  ·  5 min read</span> </a> </div> <p class="blog-feed"><i class="fa-solid fa-rss"></i> Follow new posts with the <a href="/feed.xml">RSS feed</a>.</p> <style>
+  .blog-list {
+    display: grid;
+    gap: 1rem;
+  }
+  .blog-card {
+    display: block;
+    padding: 1.3rem 1.5rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 14px;
+    background: var(--global-card-bg-color);
+    text-decoration: none !important;
+    transition:
+      border-color 0.2s ease,
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .blog-card:hover {
+    border-color: var(--global-theme-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .blog-card h3 {
+    font-family: var(--font-serif, inherit);
+    font-size: 1.35rem;
+    color: var(--global-text-color);
+    margin: 0 0 0.4rem;
+  }
+  .blog-card p {
+    color: var(--global-text-color-light);
+    margin: 0 0 0.6rem;
+  }
+  .blog-meta,
+  .blog-feed {
+    font-size: 0.85rem;
+    color: var(--global-text-color-light);
+  }
+  .blog-feed {
+    margin-top: 1.5rem;
+  }
+</style> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Muhammad Anas Raza. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-publications",
+          title: "publications",
+          description: "12 papers (7 first-author) with 250+ citations, including a Best Poster Award at IEEE IJCB 2024 and Q1 journals. Newest first.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-projects",
+          title: "projects",
+          description: "Each project starts with the problem it solves and the measured result. Every number links back to a paper, a DOI, or a public repository.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-repositories",
+          title: "repositories",
+          description: "Open-source libraries you can install today: media forensics, attention in Rust, graph neural networks, vision models, and scientific ML on TensorFlow, PyTorch, and JAX.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/repositories/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "CV of Muhammad Anas Raza: Ph.D. research at Oakland University, ML systems and LLM agent projects, 12 publications, awards, and technical skills.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "nav-blog",
+          title: "blog",
+          description: "Practical notes on reliable machine learning: uncertainty quantification, calibration, conformal prediction, ML testing, and fast inference.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-personal",
+          title: "personal",
+          description: "Away from the keyboard: Muhammad Anas Raza on reading self-help books, always learning, boxing with Dragon Gate Martial Arts at Oakland University, and training for 20 pull-ups.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/personal/";
+          },
+        },{id: "post-reliable-machine-learning-how-i-make-ml-systems-trustworthy-in-production",
+        
+          title: "Reliable Machine Learning: How I Make ML Systems Trustworthy in Production",
+        
+        description: "How I make machine learning reliable in production: uncertainty quantification, calibration, conformal prediction, numerical parity testing, ML bug localization and repair, robustness and fairness audits.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/reliable-ml/";
+          
+        },
+      },{id: "post-conformal-prediction-in-keras-error-bars-with-a-guarantee",
+        
+          title: "Conformal Prediction in Keras: Error Bars With a Guarantee",
+        
+        description: "Add prediction intervals and prediction sets with guaranteed coverage to any trained Keras 3 model in a few lines, without retraining, using split conformal prediction and keras-proba.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/conformal-prediction-keras/";
+          
+        },
+      },{id: "projects-deeptrans-anomaly-detection-for-server-telemetry",
+          title: 'DeepTrAnS: Anomaly Detection for Server Telemetry',
+          description: "Unsupervised anomaly detection for server telemetry with 99.81% F1, ahead of TranAD, DAGMM, and OmniAnomaly (ICSC 2025).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/10_deeptrans/";
+            },},{id: "projects-real-time-food-delivery-platform",
+          title: 'Real-Time Food Delivery Platform',
+          description: "GraphQL backend with sub-second live order updates, a React 19 web client, and two React Native/Expo mobile apps for customers and managers.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/11_restaurant_platform/";
+            },},{id: "projects-pharmacy-point-of-sale-on-aws",
+          title: 'Pharmacy Point of Sale on AWS',
+          description: "Point-of-sale and inventory backend for a medical store: AWS S3 streaming uploads, MongoDB sales analytics, customer credit ledgers, and 5 user roles.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/12_medical_pos/";
+            },},{id: "projects-forensix-media-forensics-platform",
+          title: 'ForensiX: Media Forensics Platform',
+          description: "41 models for deepfake images, video, cloned voices, and forged KYC documents behind one API, with C2PA provenance, calibrated verdicts, fairness audits, and signed evidence reports.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/13_forensix/";
+            },},{id: "projects-keras-bio-biological-foundation-models",
+          title: 'Keras-Bio: Biological Foundation Models',
+          description: "Protein and DNA foundation models (ESM-2, ProtT5, DNABERT, HyenaDNA, ESMFold) on TensorFlow, PyTorch, and JAX through Keras 3.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/14_keras_bio/";
+            },},{id: "projects-keras-sciml-scientific-machine-learning",
+          title: 'Keras-SciML: Scientific Machine Learning',
+          description: "Fourier Neural Operators, DeepONet, PINN, and PINO with differentiable PDE operators and physics losses, tested on 3 backends and 3 Python versions.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/15_keras_sciml/";
+            },},{id: "projects-selfheal-ragfix-amp-transbug-repairing-ai-code",
+          title: 'SelfHeal, RAGFix &amp;amp; TransBug: Repairing AI Code',
+          description: "Automated repair for LLM agents and deep learning code: 16.21% higher repair rate than SWE-Agent (EASE 2026), +11.0% for Llama 3-8B on HumanEvalFix (IEEE BigData 2024).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/16_llm_agent_repair/";
+            },},{id: "projects-multi-vendor-shopping-mall-app-flutter",
+          title: 'Multi-Vendor Shopping Mall App (Flutter)',
+          description: "Cross-platform Flutter app with three roles (mall owner, shop owner, shopper), reactive state management, and English/Urdu localization.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/17_flutter_mall/";
+            },},{id: "projects-attention-rs-attention-mechanisms-in-rust",
+          title: 'attention-rs: Attention Mechanisms in Rust',
+          description: "38+ attention mechanisms in pure Rust on candle, matching PyTorch on all 124 parity tests, with serving KV caches, FlashAttention-2, and a zero-copy PyTorch-to-Rust bridge.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/18_attention_rs/";
+            },},{id: "projects-keras-proba-uncertainty-for-keras-3",
+          title: 'Keras-Proba: Uncertainty for Keras 3',
+          description: "Calibrated probabilities, error bars, and conformal prediction sets with a provable coverage guarantee for any Keras 3 model, on TensorFlow, JAX, and PyTorch. 200+ tests per backend.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/19_keras_proba/";
+            },},{id: "projects-timm-cpp-vision-model-inference-in-c",
+          title: 'timm.cpp: Vision Model Inference in C++',
+          description: "106 PyTorch/timm vision models running in pure C++ with up to 25.8× faster cold start and 3.4–5.8× smaller weights. No Python at runtime.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_timm_cpp/";
+            },},{id: "projects-k3node-graph-neural-networks-on-any-backend",
+          title: 'K3Node: Graph Neural Networks on Any Backend',
+          description: "Matches the full PyTorch Geometric public API on TensorFlow, PyTorch, and JAX: 65+ conv layers, 5 pretrained foundation models, and 700+ tests per backend.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/2_k3node/";
+            },},{id: "projects-k3im-keras-3-image-models",
+          title: 'K3IM: Keras 3 Image Models',
+          description: "50+ vision and spatiotemporal architectures for 1D, 2D, and 3D data, implemented from scratch for TensorFlow, PyTorch, and JAX.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/3_k3im/";
+            },},{id: "projects-keras-climate-amp-keras-geo",
+          title: 'Keras-Climate &amp;amp; keras-geo',
+          description: "Earth observation, climate forecasting, and weather nowcasting on any backend, including the NASA/IBM Prithvi geospatial foundation model in Keras 3.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/4_keras_climate/";
+            },},{id: "projects-k3-addons-advanced-multi-backend-components",
+          title: 'K3 Addons: Advanced Multi-Backend Components',
+          description: "Specialized neural network layers, attention mechanisms (MobileViT, CBAM, ECA), and custom loss functions engineered for Keras 3.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/5_k3_addons/";
+            },},{id: "projects-automas-generating-working-multi-agent-systems",
+          title: 'AutoMAS: Generating Working Multi-Agent Systems',
+          description: "Turns a plain-English description into a working multi-agent system: 82.75% Pass@1 across 91 real-world agentic systems (IEEE QRS 2026).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/6_automas/";
+            },},{id: "projects-neurogenesis-architecture-search-guided-by-llms",
+          title: 'NeuroGenesis: Architecture Search Guided by LLMs',
+          description: "Neural architecture search that reasons instead of guessing: 4 data modalities, 20 candidate backbones, and results that match or beat AutoKeras and AutoTS in far less search time (IEEE QRS 2026).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/7_neurogenesis/";
+            },},{id: "projects-locatorgraph-finding-bugs-in-deep-learning-code",
+          title: 'LocatorGraph: Finding Bugs in Deep Learning Code',
+          description: "Graph neural networks that pinpoint the exact faulty node in a model&#39;s computation graph: 89.46% AUC on bug identification across 152 sequence models (Empirical Software Engineering 2025).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/8_locatorgraph/";
+            },},{id: "projects-ruleboost-amp-multimodal-deepfake-forensics",
+          title: 'RuleBoost &amp;amp; Multimodal Deepfake Forensics',
+          description: "Best Poster Award at IEEE IJCB 2024 and a 137-citation CVPRW paper: deepfake detectors benchmarked on 100K+ videos, with up to 96.19% AUC.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_ruleboost_deepfake/";
+            },},{
+        id: 'social-cv',
+        title: 'CV',
+        section: 'Socials',
+        handler: () => {
+          window.open("/assets/pdf/resume.pdf", "_blank");
+        },
+      },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%6D%65%6D%61%6E%61%73%72%61%7A%61@%67%6D%61%69%6C.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=t6CivfwAAAAJ", "_blank");
+        },
+      },{
+        id: 'social-whatsapp',
+        title: 'whatsapp',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://wa.me/12487596730", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/anas-rz", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/memanasraza", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
