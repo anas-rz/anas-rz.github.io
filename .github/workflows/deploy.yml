@@ -67,6 +67,8 @@ jobs:
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history, so jekyll-last-modified-at can date pages by their last commit
       - name: Setup Ruby 💎
         uses: ruby/setup-ruby@v1
         with:
@@ -106,3 +108,14 @@ jobs:
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           folder: _site
+      - name: Notify search engines (IndexNow) 📣
+        if: github.event_name == 'push'
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: f8398184aef0301e31c320459d4fec87
+        run: |
+          # Give GitHub Pages time to publish the new build, so the key file and pages are live.
+          sleep 90
+          # Only submit pages changed since the previous push (falls back to the last 3 days).
+          SINCE=$(git show -s --format=%cI "${{ github.event.before }}" 2>/dev/null || true)
+          python3 .github/scripts/indexnow.py _site/sitemap.xml "$SINCE"

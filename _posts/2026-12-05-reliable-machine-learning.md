@@ -1,11 +1,13 @@
 ---
-layout: page
+layout: post
+title: "Reliable Machine Learning: How I Make ML Systems Trustworthy in Production"
+date: 2026-12-05
 permalink: /reliable-ml/
-title: reliable ML
 seo_title: "Reliable ML & Uncertainty Quantification | Muhammad Anas Raza"
 description: "How I make machine learning reliable in production: uncertainty quantification, calibration, conformal prediction, numerical parity testing, ML bug localization and repair, robustness and fairness audits."
-nav: true
-nav_order: 3.5
+related_posts: false
+toc:
+  sidebar: left
 ---
 
 A model that scores well on a benchmark can still fail in production. It answers confidently on inputs it has never seen, silently disagrees with the implementation it was ported from, or hides a bug that never crashes. My work makes ML systems **reliable**: they say when they are unsure, they are tested against reference implementations, and when they break, the bug can be found and fixed.
