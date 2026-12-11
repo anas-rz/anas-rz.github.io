@@ -207,7 +207,7 @@ latest_posts:
     <ul class="small proof-list" style="line-height: 1.75;">
       <li><strong>Multimodaltrace</strong> (CVPR Workshops 2023) has <strong>137 citations</strong>. <strong>HolisticDFD</strong> (<em>Information Sciences</em>, Q1) has <strong>46</strong>.</li>
       <li>The <strong>Keras 3</strong> maintainers merged my <strong>20+ pull requests</strong>, including DeepLabV3Plus, Vision Transformers, and SimSiam.</li>
-      <li>Students I mentored published their work: an undergraduate at <strong>IEEE BigData 2024</strong> (TransBug), another at <strong>IEEE BigData 2024</strong> (RAGFix), and a Ph.D. student at <strong>EASE 2026</strong> (SelfHeal).</li>
+      <li>Undergraduates I mentored published their work at <strong>IEEE BigData 2024</strong> (TransBug and RAGFix).</li>
       <li>I mentored 3 <strong>NSF REU</strong> undergraduates (2022–2023) and designed an <strong>NSF NAIRR Edge AI workshop module</strong>.</li>
     </ul>
   </div>

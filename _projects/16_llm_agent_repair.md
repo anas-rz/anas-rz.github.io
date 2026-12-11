@@ -42,6 +42,6 @@ _A. H. Ayantayo, J. Chen, **M. A. Raza**, M. Wardat. [DOI: 10.1109/bigdata62323.
 
 ## Mentoring behind the papers
 
-RAGFix and TransBug were led by undergraduates I mentored, and SelfHeal by a Ph.D. student I mentor. All three became peer-reviewed publications.
+RAGFix and TransBug were led by undergraduates I mentored. Both became peer-reviewed publications.
 
 This project is part of my work on [reliable machine learning](../../reliable-ml/): uncertainty quantification, calibration, testing, and debugging of ML systems.

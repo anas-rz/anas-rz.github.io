@@ -46,7 +46,7 @@ cv:
           - "Deep Learning Reliability & Fault Localization: Developed LocatorGraph (GNN-based bug localization on DL computation graphs, published in Empirical Software Engineering) and co-authored SelfHeal and RAGFix for automated program repair."
           - "Multimodal Forensics & AIOps: Researched deepfake detection on 100K+ videos across DFDC and FakeAVCeleb, winning the Best Poster Award at IEEE IJCB 2024 (RuleBoost); created DeepTrAnS for unsupervised server telemetry anomaly detection (99.88% precision, IEEE ICSC 2025)."
           - "Teaching & Outreach: Graduate Teaching Assistant for Machine Learning and Software Testing; designed and delivered an NSF NAIRR Edge AI workshop module; guest lectures on agents and applications of machine learning."
-          - "Research Mentoring: Mentored 3 NSF REU undergraduates (2022-2023); undergraduate mentees published TransBug and RAGFix at IEEE BigData 2024, and a Ph.D. mentee published SelfHeal at EASE 2026."
+          - "Research Mentoring: Mentored 3 NSF REU undergraduates (2022-2023); undergraduate mentees published TransBug and RAGFix at IEEE BigData 2024."
 
       - company: SenseDigital
         position: AI Software Engineer
