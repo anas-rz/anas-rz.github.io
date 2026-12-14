@@ -37,10 +37,13 @@ pullups:
             </ul>
           </dd>
         </div>
-        <div>
-          <dt><i class="fa-solid fa-check"></i> Previously read</dt>
-          <dd>
-            <ul class="read-list">
+      </dl>
+      <details class="shelf-more">
+        <summary>
+          <span><i class="fa-solid fa-check"></i> Previously read</span>
+          <span class="shelf-count">9 books <i class="fa-solid fa-chevron-down"></i></span>
+        </summary>
+        <ul class="read-list">
             <li><em>Supercommunicators</em> by Charles Duhigg</li>
             <li><em>Shauq-e-Awargi</em> by Ata-ul-Haq Qasmi</li>
             <li><em>The Compound Effect</em> by Darren Hardy</li>
@@ -50,10 +53,8 @@ pullups:
             <li><em>Win Every Argument</em> by Mehdi Hasan</li>
             <li><em>The Power of Habit</em> by Charles Duhigg</li>
             <li><em>Three Men in a Boat</em> by Jerome K. Jerome</li>
-            </ul>
-          </dd>
-        </div>
-      </dl>
+        </ul>
+      </details>
     </div>
   </div>
   <div class="personal-item">
@@ -223,6 +224,52 @@ pullups:
     height: 5px;
     border-radius: 50%;
     background: var(--global-theme-color);
+  }
+  .shelf-more {
+    margin-top: 0.6rem;
+    padding: 0.6rem 0.85rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 10px;
+  }
+  .shelf-more summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    list-style: none;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--global-text-color-light);
+  }
+  .shelf-more summary::-webkit-details-marker {
+    display: none;
+  }
+  .shelf-more summary i.fa-check {
+    color: var(--global-theme-color);
+    margin-right: 0.2rem;
+  }
+  .shelf-count {
+    letter-spacing: 0.02em;
+    text-transform: none;
+    font-weight: 500;
+  }
+  .shelf-count i {
+    margin-left: 0.3rem;
+    transition: transform 0.2s ease;
+  }
+  .shelf-more[open] .shelf-count i {
+    transform: rotate(180deg);
+  }
+  .shelf-more summary:hover,
+  .shelf-more summary:focus-visible {
+    color: var(--global-theme-color);
+  }
+  .shelf-more .read-list {
+    margin-top: 0.5rem;
+    font-size: 0.92rem;
+    color: var(--global-text-color);
   }
   @keyframes now-pulse {
     50% {
