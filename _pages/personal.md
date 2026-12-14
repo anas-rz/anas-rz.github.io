@@ -55,6 +55,14 @@ pullups:
             <li><em>Three Men in a Boat</em> by Jerome K. Jerome</li>
         </ul>
       </details>
+      <div class="reading-roots">
+        <span class="roots-label"><i class="fa-solid fa-clock-rotate-left"></i> Where it started</span>
+        <p>
+          The first book I ever read was <em>Muhammad Bin Qasim</em> by Naseem Hijazi. As a kid I read the monthly children's magazines
+          <em>Hamdard Naunehal</em> and <em>Phool</em>, and as a teenager I moved on to spy novels by Tariq Ismail Sagar and historical
+          novels by Naseem Hijazi.
+        </p>
+      </div>
     </div>
   </div>
   <div class="personal-item">
@@ -270,6 +278,26 @@ pullups:
     margin-top: 0.5rem;
     font-size: 0.92rem;
     color: var(--global-text-color);
+  }
+  .reading-roots {
+    margin-top: 0.9rem;
+    padding-top: 0.8rem;
+    border-top: 1px dashed var(--global-divider-color);
+  }
+  .roots-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--global-text-color-light);
+  }
+  .roots-label i {
+    color: var(--global-theme-color);
+    margin-right: 0.2rem;
+  }
+  .personal-item .reading-roots p {
+    margin-top: 0.3rem;
+    font-size: 0.92rem;
   }
   @keyframes now-pulse {
     50% {
