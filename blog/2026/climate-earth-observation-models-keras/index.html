@@ -1,0 +1,331 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta name="google-site-verification" content="RXnhTtiPhUtnJEQEO_UzWLo_rZDrMnFT1_TrdTbHgac"> <meta http-equiv="Permissions-Policy" content="interest-cohort=()"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title>Prithvi, FourCastNet &amp; ClimaX in Keras 3 (TensorFlow, JAX)</title> <meta name="author" content="Muhammad Anas Raza"> <meta name="description" content="Load NASA/IBM Prithvi, FourCastNet, ClimaX, Pangu-Weather and other climate and Earth-observation models in Keras 3 with real pretrained weights, and fine-tune them on Sentinel-2 using TensorFlow, JAX or PyTorch."> <meta name="keywords" content="Prithvi Keras, Prithvi TensorFlow, Prithvi JAX, FourCastNet Keras, ClimaX TensorFlow, Pangu-Weather Keras, TorchGeo TensorFlow, TorchGeo Keras, geospatial foundation model, satellite image segmentation Keras, Sentinel-2 deep learning, EuroSAT Keras, weather forecasting deep learning, precipitation nowcasting ConvLSTM, PatchTST Keras, keras-climate, Keras 3, Muhammad Anas Raza"> <meta property="og:site_name" content="Muhammad Anas Raza"> <meta property="og:type" content="article"> <meta property="og:title" content="Prithvi, FourCastNet &amp; ClimaX in Keras 3 (TensorFlow, JAX)"> <meta property="og:url" content="https://anas-rz.github.io/blog/2026/climate-earth-observation-models-keras/"> <meta property="og:description" content="Load NASA/IBM Prithvi, FourCastNet, ClimaX, Pangu-Weather and other climate and Earth-observation models in Keras 3 with real pretrained weights, and fine-tune them on Sentinel-2 using TensorFlow, JAX or PyTorch."> <meta property="og:image" content="https://anas-rz.github.io/assets/img/prof_pic_future.jpg"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Prithvi, FourCastNet &amp; ClimaX in Keras 3 (TensorFlow, JAX)"> <meta name="twitter:description" content="Load NASA/IBM Prithvi, FourCastNet, ClimaX, Pangu-Weather and other climate and Earth-observation models in Keras 3 with real pretrained weights, and fine-tune them on Sentinel-2 using TensorFlow, JAX or PyTorch."> <meta name="twitter:image" content="https://anas-rz.github.io/assets/img/prof_pic_future.jpg"> <script type="application/ld+json">
+    {
+        "author":
+        {
+            "@type": "Person",
+            "name": "Muhammad Anas Raza"
+        },
+        "url": "https://anas-rz.github.io/blog/2026/climate-earth-observation-models-keras/",
+        "@type": "BlogPosting",
+        "description": "Load NASA/IBM Prithvi, FourCastNet, ClimaX, Pangu-Weather and other climate and Earth-observation models in Keras 3 with real pretrained weights, and fine-tune them on Sentinel-2 using TensorFlow, JAX or PyTorch.",
+        "headline": "Prithvi, FourCastNet & ClimaX in Keras 3 (TensorFlow, JAX)",
+        
+        "sameAs": [null,"https://scholar.google.com/citations?user=t6CivfwAAAAJ","https://wa.me/12487596730","https://github.com/anas-rz","https://www.linkedin.com/in/memanasraza"],
+        
+        "name": "Muhammad Anas Raza",
+        "@context": "https://schema.org"
+    }
+  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.css" integrity="sha256-zTN0r+0OKaIv2xqeNNIYxNk0pWJ6+IqPGc1iDgVzWF0=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=f0b101217084a90093badfe99ff9a7d1"> <link rel="canonical" href="https://anas-rz.github.io/blog/2026/climate-earth-observation-models-keras/"> <script src="/assets/js/theme.js?v=7af685e2ba20b37fef545c97b8064050"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Muhammad Anas</span> Raza </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">projects </a> </li> <li class="nav-item "> <a class="nav-link" href="/repositories/">repositories </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item active"> <a class="nav-link" href="/blog/">blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/personal/">personal </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="row"> <div class="col-sm-3"> <nav id="toc-sidebar" class="sticky-top toc toc-sidebar" aria-label="Table of contents" data-toc-collapse="expanded" data-toc-collapse-depth=""></nav> </div> <div class="col-sm-9"> <div class="post"> <header class="post-header"> <h1 class="post-title">Prithvi, FourCastNet and ClimaX in Keras 3: Climate and Satellite Deep Learning on TensorFlow, JAX or PyTorch</h1> <p class="post-meta"> Created on December 14, 2026 , last updated on December 15, 2026 </p> <p class="post-tags"> <a href="/blog/2026"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a> </p> </header> <article class="post-content"> <div id="markdown-content"> <p>The strongest climate and Earth-observation models of the last few years, from NASA/IBM’s <strong>Prithvi</strong> to NVIDIA’s <strong>FourCastNet</strong>, Microsoft’s <strong>ClimaX</strong> and Huawei’s <strong>Pangu-Weather</strong>, were released as PyTorch research code. If your team works in TensorFlow, JAX or Keras, using one has meant rewriting the architecture from the paper, converting the checkpoint by hand and hoping the numbers still match.</p> <p>I built <a href="https://github.com/anas-rz/keras-climate" rel="external nofollow noopener" target="_blank">keras-climate</a> to remove that step. It ports these models to <strong>Keras 3</strong> with their <strong>real pretrained weights</strong>, checks each port against the original PyTorch implementation, and gives you a plain <code class="language-plaintext highlighter-rouge">keras.Model</code> that runs on <strong>TensorFlow, JAX or PyTorch</strong>. This post shows how to load Prithvi in a few lines, fine-tune it, and use the rest of the library for weather forecasting, satellite segmentation and geospatial data.</p> <h2 id="what-keras-climate-includes">What keras-climate includes</h2> <ul> <li> <strong>Geospatial foundation models:</strong> Prithvi (EO-1.0 100M and EO-2.0 300M), Clay, CROMA (SAR + optical) and AnySat.</li> <li> <strong>Weather and climate models:</strong> FourCastNet, ClimaX, Pangu-Weather, Earthformer, MetNet / MetNet-2 and a ConvLSTM nowcaster.</li> <li> <strong>Remote sensing:</strong> UNet, DeepLabV3+, SegFormer, SatMAE, Scale-MAE, RingMo, SSL4EO-S12 and SatCLIP.</li> <li> <strong>Time-series forecasting:</strong> PatchTST, TimesNet, TFT, DLinear, N-BEATS, Informer and Autoformer.</li> <li> <strong>Neural operators:</strong> AFNO, the token mixer behind FourCastNet.</li> <li> <strong>A TorchGeo port for Keras:</strong> 190+ geospatial datasets, tile samplers, spectral-index and SAR transforms, and losses.</li> </ul> <p>In total there are 26 architectures and 15 one-line loaders for publicly hosted checkpoints.</p> <h2 id="install">Install</h2> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>pip <span class="nb">install </span>keras-climate
+pip <span class="nb">install </span>tensorflow   <span class="c"># or "jax[cpu]", or torch</span>
+</code></pre></div></div> <p>Pick the backend with the <code class="language-plaintext highlighter-rouge">KERAS_BACKEND</code> environment variable (<code class="language-plaintext highlighter-rouge">tensorflow</code>, <code class="language-plaintext highlighter-rouge">jax</code> or <code class="language-plaintext highlighter-rouge">torch</code>) before importing Keras. The loaders read the original PyTorch checkpoints, so <code class="language-plaintext highlighter-rouge">torch</code> must be installed when you download weights, even if you then train on JAX or TensorFlow.</p> <h2 id="load-nasaibm-prithvi-in-keras">Load NASA/IBM Prithvi in Keras</h2> <p>Prithvi is a ViT masked autoencoder that NASA and IBM pretrained on Harmonized Landsat-Sentinel (HLS) imagery. It takes a short time series of 6-band multispectral images, typically 3 time steps, and is used for tasks such as flood mapping, burn-scar detection and crop classification.</p> <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="n">os</span>
+<span class="n">os</span><span class="p">.</span><span class="n">environ</span><span class="p">[</span><span class="sh">"</span><span class="s">KERAS_BACKEND</span><span class="sh">"</span><span class="p">]</span> <span class="o">=</span> <span class="sh">"</span><span class="s">jax</span><span class="sh">"</span>   <span class="c1"># or "tensorflow" / "torch"
+</span>
+<span class="kn">import</span> <span class="n">numpy</span> <span class="k">as</span> <span class="n">np</span>
+<span class="kn">from</span> <span class="n">keras_climate.weights.pretrained</span> <span class="kn">import</span> <span class="n">prithvi_eo_100m</span>
+
+<span class="n">encoder</span><span class="p">,</span> <span class="n">report</span> <span class="o">=</span> <span class="nf">prithvi_eo_100m</span><span class="p">()</span>
+<span class="nf">print</span><span class="p">(</span><span class="nf">len</span><span class="p">(</span><span class="n">report</span><span class="p">[</span><span class="sh">"</span><span class="s">matched</span><span class="sh">"</span><span class="p">]),</span> <span class="sh">"</span><span class="s">weights loaded</span><span class="sh">"</span><span class="p">)</span>   <span class="c1"># 150 weights loaded
+</span>
+<span class="c1"># (batch, time steps, height, width, bands)
+</span><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">rand</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">224</span><span class="p">,</span> <span class="mi">224</span><span class="p">,</span> <span class="mi">6</span><span class="p">).</span><span class="nf">astype</span><span class="p">(</span><span class="sh">"</span><span class="s">float32</span><span class="sh">"</span><span class="p">)</span>
+<span class="n">tokens</span> <span class="o">=</span> <span class="nf">encoder</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="n">tokens</span><span class="p">.</span><span class="n">shape</span><span class="p">)</span>   <span class="c1"># (1, 589, 768)
+</span></code></pre></div></div> <p>The output is one class token plus 196 patch tokens for each of the 3 time steps, each a 768-dimensional embedding. The checkpoint is downloaded once from IBM–NASA’s Hugging Face release and cached.</p> <p>Every loader returns a <strong>report</strong> alongside the model. It lists each weight that was matched, each weight missing from the checkpoint and each checkpoint key that went unused. A partly loaded model is never returned silently, which matters when a wrong mapping would otherwise give you plausible but meaningless features.</p> <h2 id="fine-tune-prithvi-for-your-own-task">Fine-tune Prithvi for your own task</h2> <p>Because the encoder is an ordinary Keras layer, adding a task head is standard Keras. This example freezes Prithvi and trains a small land-cover classifier on top:</p> <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="n">keras</span>
+<span class="kn">from</span> <span class="n">keras</span> <span class="kn">import</span> <span class="n">layers</span>
+
+<span class="n">encoder</span><span class="p">.</span><span class="n">trainable</span> <span class="o">=</span> <span class="bp">False</span>
+
+<span class="n">inputs</span> <span class="o">=</span> <span class="n">keras</span><span class="p">.</span><span class="nc">Input</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">224</span><span class="p">,</span> <span class="mi">224</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">x</span> <span class="o">=</span> <span class="nf">encoder</span><span class="p">(</span><span class="n">inputs</span><span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">layers</span><span class="p">.</span><span class="nc">GlobalAveragePooling1D</span><span class="p">()(</span><span class="n">x</span><span class="p">)</span>
+<span class="n">outputs</span> <span class="o">=</span> <span class="n">layers</span><span class="p">.</span><span class="nc">Dense</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="sh">"</span><span class="s">softmax</span><span class="sh">"</span><span class="p">)(</span><span class="n">x</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">keras</span><span class="p">.</span><span class="nc">Model</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">outputs</span><span class="p">)</span>
+
+<span class="n">model</span><span class="p">.</span><span class="nf">compile</span><span class="p">(</span>
+    <span class="n">optimizer</span><span class="o">=</span><span class="sh">"</span><span class="s">adam</span><span class="sh">"</span><span class="p">,</span>
+    <span class="n">loss</span><span class="o">=</span><span class="sh">"</span><span class="s">sparse_categorical_crossentropy</span><span class="sh">"</span><span class="p">,</span>
+    <span class="n">metrics</span><span class="o">=</span><span class="p">[</span><span class="sh">"</span><span class="s">accuracy</span><span class="sh">"</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="c1"># model.fit(train_data, validation_data=val_data, epochs=10)
+</span></code></pre></div></div> <p>Train the head first, then set <code class="language-plaintext highlighter-rouge">encoder.trainable = True</code> and continue at a much lower learning rate (for example <code class="language-plaintext highlighter-rouge">1e-5</code>) so the pretrained features are adapted rather than overwritten. The same pattern works for the other encoder checkpoints, such as <code class="language-plaintext highlighter-rouge">prithvi_eo_v2_300m</code>, <code class="language-plaintext highlighter-rouge">croma_base</code> and <code class="language-plaintext highlighter-rouge">scalemae_vitlarge_fmow</code>.</p> <p>For a full walkthrough with real data, the <a href="https://colab.research.google.com/github/anas-rz/keras-climate/blob/master/examples/03_finetune_pretrained_model.ipynb" rel="external nofollow noopener" target="_blank">fine-tuning notebook</a> adapts a self-supervised <strong>Sentinel-2</strong> ResNet-50 (<code class="language-plaintext highlighter-rouge">ssl4eo_resnet50_moco</code>) to <strong>EuroSAT</strong> land-cover classification on a free Colab GPU.</p> <h2 id="weather-forecasting-models-fourcastnet-climax-and-pangu-weather">Weather forecasting models: FourCastNet, ClimaX and Pangu-Weather</h2> <p>The weather models load the same way:</p> <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">keras_climate.weights.pretrained</span> <span class="kn">import</span> <span class="p">(</span>
+    <span class="n">fourcastnet_backbone</span><span class="p">,</span>   <span class="c1"># NVIDIA's official release
+</span>    <span class="n">climax_1_40625deg</span><span class="p">,</span>      <span class="c1"># Microsoft's official ClimaX checkpoint
+</span>    <span class="n">pangu_weather_24</span><span class="p">,</span>       <span class="c1"># Huawei's 24-hour model
+</span><span class="p">)</span>
+</code></pre></div></div> <ul> <li> <strong>FourCastNet</strong> uses AFNO, a Fourier-based token mixer, to forecast the next 6-hour ERA5 atmospheric state; longer forecasts come from rolling it forward.</li> <li> <strong>ClimaX</strong> is a foundation model for weather and climate trained on CMIP6 and ERA5, with a separate patch embedding per variable and a lead-time embedding for multiple forecast horizons.</li> <li> <strong>Pangu-Weather</strong> is a 3D Earth-Specific Transformer for global medium-range forecasting. Its weights are licensed <strong>CC BY-NC-SA 4.0, for non-commercial use only</strong>.</li> </ul> <p>Check each checkpoint’s licence before commercial use. The <a href="https://anas-rz.github.io/keras-climate/pretrained-weights/">coverage table</a> lists, model by model, whether a loader is an exact match, a backbone only or a stand-in.</p> <h2 id="precipitation-nowcasting-with-convlstm">Precipitation nowcasting with ConvLSTM</h2> <p>For short-range radar or precipitation forecasting, <code class="language-plaintext highlighter-rouge">ConvLSTMNowcaster</code> predicts the next frames from a sequence of past frames:</p> <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">keras_climate.weather</span> <span class="kn">import</span> <span class="n">ConvLSTMNowcaster</span>
+
+<span class="n">nowcaster</span> <span class="o">=</span> <span class="nc">ConvLSTMNowcaster</span><span class="p">(</span><span class="n">input_shape</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">pred_steps</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="c1"># 10 past radar frames in, 10 future frames out: (batch, 10, 64, 64, 1)
+</span></code></pre></div></div> <h2 id="satellite-image-segmentation-and-climate-time-series">Satellite image segmentation and climate time series</h2> <p>You can also build any architecture from scratch and train it with <code class="language-plaintext highlighter-rouge">model.fit</code>:</p> <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">keras_climate.remote_sensing</span> <span class="kn">import</span> <span class="n">UNet</span>
+<span class="kn">from</span> <span class="n">keras_climate.forecasting</span> <span class="kn">import</span> <span class="n">PatchTST</span>
+
+<span class="c1"># Land-cover segmentation from RGB + near-infrared bands
+</span><span class="n">seg</span> <span class="o">=</span> <span class="nc">UNet</span><span class="p">(</span><span class="n">input_shape</span><span class="o">=</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span> <span class="mi">256</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">num_classes</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+
+<span class="c1"># 336 past steps of 7 climate variables in, 96 future steps out
+</span><span class="n">forecaster</span> <span class="o">=</span> <span class="nc">PatchTST</span><span class="p">(</span><span class="n">seq_len</span><span class="o">=</span><span class="mi">336</span><span class="p">,</span> <span class="n">pred_len</span><span class="o">=</span><span class="mi">96</span><span class="p">,</span> <span class="n">num_channels</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+</code></pre></div></div> <h2 id="a-torchgeo-alternative-for-tensorflow-and-jax">A TorchGeo alternative for TensorFlow and JAX</h2> <p><a href="https://github.com/microsoft/torchgeo" rel="external nofollow noopener" target="_blank">TorchGeo</a> is the standard data library for geospatial deep learning, but it is tied to PyTorch. <code class="language-plaintext highlighter-rouge">keras_climate.datasets</code> and <code class="language-plaintext highlighter-rouge">keras_climate.samplers</code> port it to Keras: over 190 datasets (EuroSAT, xBD, Vaihingen, UC Merced and many more), geospatial samplers for cutting tiles from large rasters, and transforms for spectral indices and SAR. Each dataset returns samples as <code class="language-plaintext highlighter-rouge">{"image": ..., "label": ...}</code> dictionaries, the same convention TorchGeo uses.</p> <h2 id="how-the-ports-are-checked">How the ports are checked</h2> <p>A ported model is only useful if it gives the same numbers as the original. In keras-climate:</p> <ul> <li>Real checkpoints are loaded and their outputs compared with the original PyTorch forward pass. The AnySat port, for example, matches to about 1e-6.</li> <li>Models with no public checkpoint are tested against a PyTorch reference implementation of the same architecture.</li> <li>About 1,090 tests run in CI on each of TensorFlow, JAX and PyTorch.</li> <li>The limits are written down. For example, Prithvi is encoder only, and the “-TL” (temporal and location) Prithvi variants are not yet supported.</li> </ul> <p>You also avoid lock-in. The models are standard <code class="language-plaintext highlighter-rouge">keras.Model</code> objects saved as standard <code class="language-plaintext highlighter-rouge">.weights.h5</code> files, so they keep working if you stop using the library.</p> <p>This kind of numerical parity testing is a large part of how I approach <a href="/reliable-ml/">reliable machine learning</a>.</p> <h2 id="faq">FAQ</h2> <h3 id="can-i-use-prithvi-with-tensorflow-or-jax">Can I use Prithvi with TensorFlow or JAX?</h3> <p>Yes. <code class="language-plaintext highlighter-rouge">prithvi_eo_100m()</code> and <code class="language-plaintext highlighter-rouge">prithvi_eo_v2_300m()</code> load IBM–NASA’s official checkpoints into a Keras 3 model, which runs on TensorFlow, JAX or PyTorch. PyTorch is needed only to read the checkpoint file.</p> <h3 id="is-there-a-torchgeo-equivalent-for-tensorflow-or-keras">Is there a TorchGeo equivalent for TensorFlow or Keras?</h3> <p>keras-climate includes a Keras port of TorchGeo’s datasets, samplers and transforms, so the same geospatial data pipeline works with TensorFlow and JAX.</p> <h3 id="can-i-run-fourcastnet-or-climax-outside-pytorch">Can I run FourCastNet or ClimaX outside PyTorch?</h3> <p>Yes. <code class="language-plaintext highlighter-rouge">fourcastnet_backbone()</code> and <code class="language-plaintext highlighter-rouge">climax_1_40625deg()</code> load the official released weights into Keras models that run on any Keras 3 backend.</p> <h3 id="is-keras-climate-affiliated-with-nasa-ibm-nvidia-microsoft-or-huawei">Is keras-climate affiliated with NASA, IBM, NVIDIA, Microsoft or Huawei?</h3> <p>No. It is an independent open-source project that ports their published weights. Each checkpoint keeps its original licence.</p> <h2 id="try-it">Try it</h2> <ul> <li> <strong>Code:</strong> <a href="https://github.com/anas-rz/keras-climate" rel="external nofollow noopener" target="_blank">github.com/anas-rz/keras-climate</a> </li> <li> <strong>Documentation:</strong> <a href="https://anas-rz.github.io/keras-climate/">anas-rz.github.io/keras-climate</a> </li> <li> <strong>Colab notebooks:</strong> <a href="https://colab.research.google.com/github/anas-rz/keras-climate/blob/master/examples/01_quickstart.ipynb" rel="external nofollow noopener" target="_blank">quick start</a>, <a href="https://colab.research.google.com/github/anas-rz/keras-climate/blob/master/examples/02_pretrained_inference.ipynb" rel="external nofollow noopener" target="_blank">pretrained inference</a> and <a href="https://colab.research.google.com/github/anas-rz/keras-climate/blob/master/examples/03_finetune_pretrained_model.ipynb" rel="external nofollow noopener" target="_blank">Sentinel-2 fine-tuning</a>, with nothing to install</li> </ul> <p>If a port gives you different numbers from the original, please <a href="https://github.com/anas-rz/keras-climate/issues" rel="external nofollow noopener" target="_blank">open an issue</a>. Reports of numerical mismatches are the most useful kind. To add uncertainty estimates to a forecaster built with keras-climate, see my post on <a href="/blog/2026/conformal-prediction-keras/">conformal prediction in Keras</a>.</p> </div> </article> </div> </div> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Muhammad Anas Raza. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script defer src="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.min.js" integrity="sha256-lo/r+jQ81wWrxdIiiiEEd538z4+dTJTt+leOuAS7GCw=" crossorigin="anonymous"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-publications",
+          title: "publications",
+          description: "12 papers (7 first-author) with 250+ citations, including a Best Poster Award at IEEE IJCB 2024 and Q1 journals. Newest first.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-projects",
+          title: "projects",
+          description: "Each project starts with the problem it solves and the measured result. Every number links back to a paper, a DOI, or a public repository.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-repositories",
+          title: "repositories",
+          description: "Open-source libraries you can install today: media forensics, attention in Rust, graph neural networks, vision models, and scientific ML on TensorFlow, PyTorch, and JAX.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/repositories/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "CV of Muhammad Anas Raza: Ph.D. research at Oakland University, ML systems and LLM agent projects, 12 publications, awards, and technical skills.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "nav-blog",
+          title: "blog",
+          description: "Practical notes on reliable machine learning: uncertainty quantification, calibration, conformal prediction, ML testing, and fast inference.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-personal",
+          title: "personal",
+          description: "Away from the keyboard: Muhammad Anas Raza on reading self-help, humour and history, always learning, boxing with Dragon Gate Martial Arts at Oakland University, and training for 20 pull-ups.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/personal/";
+          },
+        },{id: "post-prithvi-fourcastnet-and-climax-in-keras-3-climate-and-satellite-deep-learning-on-tensorflow-jax-or-pytorch",
+        
+          title: "Prithvi, FourCastNet and ClimaX in Keras 3: Climate and Satellite Deep Learning on...",
+        
+        description: "Load NASA/IBM Prithvi, FourCastNet, ClimaX, Pangu-Weather and other climate and Earth-observation models in Keras 3 with real pretrained weights, and fine-tune them on Sentinel-2 using TensorFlow, JAX or PyTorch.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/climate-earth-observation-models-keras/";
+          
+        },
+      },{id: "post-reliable-machine-learning-how-i-make-ml-systems-trustworthy-in-production",
+        
+          title: "Reliable Machine Learning: How I Make ML Systems Trustworthy in Production",
+        
+        description: "How I make machine learning reliable in production: uncertainty quantification, calibration, conformal prediction, numerical parity testing, ML bug localization and repair, robustness and fairness audits.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/reliable-ml/";
+          
+        },
+      },{id: "post-conformal-prediction-in-keras-error-bars-with-a-guarantee",
+        
+          title: "Conformal Prediction in Keras: Error Bars With a Guarantee",
+        
+        description: "Add prediction intervals and prediction sets with guaranteed coverage to any trained Keras 3 model in a few lines, without retraining, using split conformal prediction and keras-proba.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/conformal-prediction-keras/";
+          
+        },
+      },{id: "projects-deeptrans-anomaly-detection-for-server-telemetry",
+          title: 'DeepTrAnS: Anomaly Detection for Server Telemetry',
+          description: "Unsupervised anomaly detection for server telemetry with 99.81% F1, ahead of TranAD, DAGMM, and OmniAnomaly (ICSC 2025).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/10_deeptrans/";
+            },},{id: "projects-real-time-food-delivery-platform",
+          title: 'Real-Time Food Delivery Platform',
+          description: "GraphQL backend with sub-second live order updates, a React 19 web client, and two React Native/Expo mobile apps for customers and managers.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/11_restaurant_platform/";
+            },},{id: "projects-pharmacy-point-of-sale-on-aws",
+          title: 'Pharmacy Point of Sale on AWS',
+          description: "Point-of-sale and inventory backend for a medical store: AWS S3 streaming uploads, MongoDB sales analytics, customer credit ledgers, and 5 user roles.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/12_medical_pos/";
+            },},{id: "projects-forensix-media-forensics-platform",
+          title: 'ForensiX: Media Forensics Platform',
+          description: "41 models for deepfake images, video, cloned voices, and forged KYC documents behind one API, with C2PA provenance, calibrated verdicts, fairness audits, and signed evidence reports.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/13_forensix/";
+            },},{id: "projects-keras-bio-biological-foundation-models",
+          title: 'Keras-Bio: Biological Foundation Models',
+          description: "Protein and DNA foundation models (ESM-2, ProtT5, DNABERT, HyenaDNA, ESMFold) on TensorFlow, PyTorch, and JAX through Keras 3.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/14_keras_bio/";
+            },},{id: "projects-keras-sciml-scientific-machine-learning",
+          title: 'Keras-SciML: Scientific Machine Learning',
+          description: "Fourier Neural Operators, DeepONet, PINN, and PINO with differentiable PDE operators and physics losses, tested on 3 backends and 3 Python versions.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/15_keras_sciml/";
+            },},{id: "projects-selfheal-ragfix-amp-transbug-repairing-ai-code",
+          title: 'SelfHeal, RAGFix &amp;amp; TransBug: Repairing AI Code',
+          description: "Automated repair for LLM agents and deep learning code: 16.21% higher repair rate than SWE-Agent (EASE 2026), +11.0% for Llama 3-8B on HumanEvalFix (IEEE BigData 2024).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/16_llm_agent_repair/";
+            },},{id: "projects-multi-vendor-shopping-mall-app-flutter",
+          title: 'Multi-Vendor Shopping Mall App (Flutter)',
+          description: "Cross-platform Flutter app with three roles (mall owner, shop owner, shopper), reactive state management, and English/Urdu localization.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/17_flutter_mall/";
+            },},{id: "projects-attention-rs-attention-mechanisms-in-rust",
+          title: 'attention-rs: Attention Mechanisms in Rust',
+          description: "38+ attention mechanisms in pure Rust on candle, matching PyTorch on all 124 parity tests, with serving KV caches, FlashAttention-2, and a zero-copy PyTorch-to-Rust bridge.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/18_attention_rs/";
+            },},{id: "projects-keras-proba-uncertainty-for-keras-3",
+          title: 'Keras-Proba: Uncertainty for Keras 3',
+          description: "Calibrated probabilities, error bars, and conformal prediction sets with a provable coverage guarantee for any Keras 3 model, on TensorFlow, JAX, and PyTorch. 200+ tests per backend.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/19_keras_proba/";
+            },},{id: "projects-timm-cpp-vision-model-inference-in-c",
+          title: 'timm.cpp: Vision Model Inference in C++',
+          description: "106 PyTorch/timm vision models running in pure C++ with up to 25.8× faster cold start and 3.4–5.8× smaller weights. No Python at runtime.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_timm_cpp/";
+            },},{id: "projects-k3node-graph-neural-networks-on-any-backend",
+          title: 'K3Node: Graph Neural Networks on Any Backend',
+          description: "Matches the full PyTorch Geometric public API on TensorFlow, PyTorch, and JAX: 65+ conv layers, 5 pretrained foundation models, and 700+ tests per backend.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/2_k3node/";
+            },},{id: "projects-k3im-keras-3-image-models",
+          title: 'K3IM: Keras 3 Image Models',
+          description: "50+ vision and spatiotemporal architectures for 1D, 2D, and 3D data, implemented from scratch for TensorFlow, PyTorch, and JAX.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/3_k3im/";
+            },},{id: "projects-keras-climate-amp-keras-geo",
+          title: 'Keras-Climate &amp;amp; keras-geo',
+          description: "Earth observation, climate forecasting, and weather nowcasting on any backend, including the NASA/IBM Prithvi geospatial foundation model in Keras 3.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/4_keras_climate/";
+            },},{id: "projects-k3-addons-advanced-multi-backend-components",
+          title: 'K3 Addons: Advanced Multi-Backend Components',
+          description: "Specialized neural network layers, attention mechanisms (MobileViT, CBAM, ECA), and custom loss functions engineered for Keras 3.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/5_k3_addons/";
+            },},{id: "projects-automas-generating-working-multi-agent-systems",
+          title: 'AutoMAS: Generating Working Multi-Agent Systems',
+          description: "Turns a plain-English description into a working multi-agent system: 82.75% Pass@1 across 91 real-world agentic systems (IEEE QRS 2026).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/6_automas/";
+            },},{id: "projects-neurogenesis-architecture-search-guided-by-llms",
+          title: 'NeuroGenesis: Architecture Search Guided by LLMs',
+          description: "Neural architecture search that reasons instead of guessing: 4 data modalities, 20 candidate backbones, and results that match or beat AutoKeras and AutoTS in far less search time (IEEE QRS 2026).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/7_neurogenesis/";
+            },},{id: "projects-locatorgraph-finding-bugs-in-deep-learning-code",
+          title: 'LocatorGraph: Finding Bugs in Deep Learning Code',
+          description: "Graph neural networks that pinpoint the exact faulty node in a model&#39;s computation graph: 89.46% AUC on bug identification across 152 sequence models (Empirical Software Engineering 2025).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/8_locatorgraph/";
+            },},{id: "projects-ruleboost-amp-multimodal-deepfake-forensics",
+          title: 'RuleBoost &amp;amp; Multimodal Deepfake Forensics',
+          description: "Best Poster Award at IEEE IJCB 2024 and a 137-citation CVPRW paper: deepfake detectors benchmarked on 100K+ videos, with up to 96.19% AUC.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_ruleboost_deepfake/";
+            },},{
+        id: 'social-cv',
+        title: 'CV',
+        section: 'Socials',
+        handler: () => {
+          window.open("/assets/pdf/resume.pdf", "_blank");
+        },
+      },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%6D%65%6D%61%6E%61%73%72%61%7A%61@%67%6D%61%69%6C.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=t6CivfwAAAAJ", "_blank");
+        },
+      },{
+        id: 'social-whatsapp',
+        title: 'whatsapp',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://wa.me/12487596730", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/anas-rz", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/memanasraza", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
