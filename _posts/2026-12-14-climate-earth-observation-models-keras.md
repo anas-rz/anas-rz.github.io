@@ -12,7 +12,7 @@ toc:
 
 The strongest climate and Earth-observation models of the last few years, from NASA/IBM's **Prithvi** to NVIDIA's **FourCastNet**, Microsoft's **ClimaX** and Huawei's **Pangu-Weather**, were released as PyTorch research code. If your team works in TensorFlow, JAX or Keras, using one has meant rewriting the architecture from the paper, converting the checkpoint by hand and hoping the numbers still match.
 
-I built [keras-climate](https://github.com/anas-rz/keras-climate) to remove that step. It ports these models to **Keras 3** with their **real pretrained weights**, checks each port against the original PyTorch implementation, and gives you a plain `keras.Model` that runs on **TensorFlow, JAX or PyTorch**. This post shows how to load Prithvi in a few lines, fine-tune it, and use the rest of the library for weather forecasting, satellite segmentation and geospatial data.
+I built [keras-climate](https://github.com/anas-rz/keras-climate) to remove that step. It ports these models to **Keras 3** with their **real pretrained weights**, checks each port against the original PyTorch implementation, and gives you a plain `keras.Model` that runs on **TensorFlow, JAX or PyTorch**. This post shows how to load Prithvi in a few lines, fine-tune it, and use the rest of the library for weather forecasting, satellite segmentation and geospatial data. For an overview of the problems these models solve, see my [guide to deep learning for climate and Earth observation](/blog/2026/deep-learning-climate-earth-observation/).
 
 ## What keras-climate includes
 
