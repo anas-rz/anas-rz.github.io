@@ -1,0 +1,293 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta name="google-site-verification" content="RXnhTtiPhUtnJEQEO_UzWLo_rZDrMnFT1_TrdTbHgac"> <meta http-equiv="Permissions-Policy" content="interest-cohort=()"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title>Deep Learning for Climate &amp; Earth Observation: A Guide</title> <meta name="author" content="Muhammad Anas Raza"> <meta name="description" content="A practical map of deep learning for climate science and Earth observation: land cover, change detection, flood and wildfire mapping, crop monitoring, weather forecasting, nowcasting, downscaling and climate emulation, with the models, datasets and metrics for each."> <meta name="keywords" content="deep learning for climate, machine learning for climate change, AI for Earth observation, deep learning remote sensing, satellite image classification, land cover classification, change detection, flood mapping deep learning, wildfire burn scar mapping, crop type mapping, building damage assessment, AI weather forecasting, GraphCast, Pangu-Weather, FourCastNet, GenCast, Aurora, NeuralGCM, precipitation nowcasting, statistical downscaling deep learning, climate model emulation, ERA5, WeatherBench 2, EuroSAT, BigEarthNet, xBD, Prithvi, geospatial foundation models, Sentinel-2, SAR, Muhammad Anas Raza"> <meta property="og:site_name" content="Muhammad Anas Raza"> <meta property="og:type" content="article"> <meta property="og:title" content="Deep Learning for Climate &amp; Earth Observation: A Guide"> <meta property="og:url" content="https://anas-rz.github.io/blog/2026/deep-learning-climate-earth-observation/"> <meta property="og:description" content="A practical map of deep learning for climate science and Earth observation: land cover, change detection, flood and wildfire mapping, crop monitoring, weather forecasting, nowcasting, downscaling and climate emulation, with the models, datasets and metrics for each."> <meta property="og:image" content="https://anas-rz.github.io/assets/img/prof_pic_future.jpg"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Deep Learning for Climate &amp; Earth Observation: A Guide"> <meta name="twitter:description" content="A practical map of deep learning for climate science and Earth observation: land cover, change detection, flood and wildfire mapping, crop monitoring, weather forecasting, nowcasting, downscaling and climate emulation, with the models, datasets and metrics for each."> <meta name="twitter:image" content="https://anas-rz.github.io/assets/img/prof_pic_future.jpg"> <script type="application/ld+json">
+    {
+        "author":
+        {
+            "@type": "Person",
+            "name": "Muhammad Anas Raza"
+        },
+        "url": "https://anas-rz.github.io/blog/2026/deep-learning-climate-earth-observation/",
+        "@type": "BlogPosting",
+        "description": "A practical map of deep learning for climate science and Earth observation: land cover, change detection, flood and wildfire mapping, crop monitoring, weather forecasting, nowcasting, downscaling and climate emulation, with the models, datasets and metrics for each.",
+        "headline": "Deep Learning for Climate & Earth Observation: A Guide",
+        
+        "sameAs": [null,"https://scholar.google.com/citations?user=t6CivfwAAAAJ","https://wa.me/12487596730","https://github.com/anas-rz","https://www.linkedin.com/in/memanasraza"],
+        
+        "name": "Muhammad Anas Raza",
+        "@context": "https://schema.org"
+    }
+  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.css" integrity="sha256-zTN0r+0OKaIv2xqeNNIYxNk0pWJ6+IqPGc1iDgVzWF0=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=f0b101217084a90093badfe99ff9a7d1"> <link rel="canonical" href="https://anas-rz.github.io/blog/2026/deep-learning-climate-earth-observation/"> <script src="/assets/js/theme.js?v=7af685e2ba20b37fef545c97b8064050"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Muhammad Anas</span> Raza </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">projects </a> </li> <li class="nav-item "> <a class="nav-link" href="/repositories/">repositories </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item active"> <a class="nav-link" href="/blog/">blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/personal/">personal </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="row"> <div class="col-sm-3"> <nav id="toc-sidebar" class="sticky-top toc toc-sidebar" aria-label="Table of contents" data-toc-collapse="expanded" data-toc-collapse-depth=""></nav> </div> <div class="col-sm-9"> <div class="post"> <header class="post-header"> <h1 class="post-title">Deep Learning for Climate and Earth Observation: A Guide to the Problems, Models and Datasets</h1> <p class="post-meta"> Created on December 15, 2026 , last updated on December 16, 2026 </p> <p class="post-tags"> <a href="/blog/2026"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a> </p> </header> <article class="post-content"> <div id="markdown-content"> <p>“Deep learning for climate” covers two fields that look alike but work differently. <strong>Earth observation (EO)</strong> learns from satellite and aerial imagery: what is on the ground and how it changes. <strong>Weather and climate modeling</strong> learns from gridded physical fields such as temperature, wind and pressure: how the atmosphere and oceans evolve. Both use similar architectures, but the data, the evaluation and the ways things go wrong are different.</p> <p>This guide maps the main problems in both fields. For each one it lists what goes in and comes out, the models people use, the standard datasets and how results are measured. I wrote it while building <a href="https://github.com/anas-rz/keras-climate" rel="external nofollow noopener" target="_blank">keras-climate</a>, a Keras 3 library of climate and Earth-observation models, so I mention where a model or dataset is available there.</p> <h2 id="the-problems-at-a-glance">The problems at a glance</h2> <div class="table-responsive"> <table> <thead> <tr> <th>Problem</th> <th>Input</th> <th>Output</th> <th>Example models</th> <th>Datasets</th> </tr> </thead> <tbody> <tr> <td>Scene classification</td> <td>Image patch</td> <td>One or more labels</td> <td>ResNet, ViT, SatMAE</td> <td>EuroSAT, BigEarthNet, RESISC45</td> </tr> <tr> <td>Land cover segmentation</td> <td>Image tile</td> <td>A class per pixel</td> <td>UNet, DeepLabV3+, SegFormer</td> <td>LoveDA, DeepGlobe, Potsdam</td> </tr> <tr> <td>Change detection</td> <td>Two images, same place</td> <td>Changed pixels</td> <td>Siamese UNet, transformers</td> <td>LEVIR-CD, OSCD</td> </tr> <tr> <td>Disaster mapping</td> <td>Pre/post images, SAR</td> <td>Flood, burn or damage maps</td> <td>UNet, Prithvi</td> <td>xBD, Sen1Floods11, MMFlood</td> </tr> <tr> <td>Object detection</td> <td>High-resolution image</td> <td>Rotated boxes</td> <td>Oriented R-CNN, YOLO</td> <td>DOTA, xView, FAIR1M</td> </tr> <tr> <td>Crop mapping</td> <td>Satellite time series</td> <td>Crop type per field</td> <td>U-TAE, TempCNN, transformers</td> <td>PASTIS, EuroCrops</td> </tr> <tr> <td>Biomass and regression</td> <td>Multi-sensor imagery</td> <td>A number per pixel</td> <td>UNet, gradient boosting</td> <td>BioMassters</td> </tr> <tr> <td>Super-resolution, cloud removal</td> <td>Low-res or cloudy image</td> <td>Sharper or clear image</td> <td>GANs, diffusion</td> <td>WorldStrat, SEN12MS-CR</td> </tr> <tr> <td>Medium-range forecasting</td> <td>Global atmospheric state</td> <td>State 6 h to 15 days ahead</td> <td>GraphCast, Pangu-Weather, FourCastNet</td> <td>ERA5, WeatherBench 2</td> </tr> <tr> <td>Nowcasting</td> <td>Recent radar frames</td> <td>Rain in the next hours</td> <td>ConvLSTM, MetNet, DGMR</td> <td>Radar archives</td> </tr> <tr> <td>Downscaling</td> <td>Coarse climate fields</td> <td>Fine-scale fields</td> <td>UNet, CorrDiff</td> <td>ERA5, CMIP6</td> </tr> <tr> <td>Climate emulation</td> <td>Emissions scenario</td> <td>Future climate</td> <td>ClimaX, ClimateBench baselines</td> <td>CMIP6, ClimateBench</td> </tr> </tbody> </table> </div> <h2 id="part-1-earth-observation-problems">Part 1: Earth observation problems</h2> <p>Earth-observation data comes from optical satellites such as <strong>Sentinel-2</strong> (13 spectral bands, 10–60 m pixels) and <strong>Landsat</strong>, from <strong>synthetic-aperture radar (SAR)</strong> such as Sentinel-1, which sees through clouds and at night, and from high-resolution aerial and commercial imagery. Three things make it different from ordinary photos: images have many more bands than RGB, pixels have a physical size on the ground, and the same place is imaged again every few days.</p> <h3 id="scene-classification">Scene classification</h3> <p>The simplest task: give one label to a whole image patch, such as “forest”, “industrial” or “river”. Multi-label versions allow several labels per patch.</p> <ul> <li> <strong>Models:</strong> CNNs such as ResNet, vision transformers, and pretrained EO backbones such as SatMAE, SSL4EO-S12 and Prithvi.</li> <li> <strong>Datasets:</strong> EuroSAT (27,000 Sentinel-2 patches, 10 classes), BigEarthNet (about 590,000 multi-label Sentinel-2 patches), RESISC45, UC Merced, So2Sat LCZ42 (local climate zones).</li> <li> <strong>Metrics:</strong> accuracy, macro F1, and mean average precision for multi-label.</li> </ul> <p>It is the standard first benchmark. In my <a href="/blog/2026/climate-earth-observation-models-keras/">keras-climate tutorial</a>, a self-supervised Sentinel-2 backbone is fine-tuned on EuroSAT in a free Colab notebook.</p> <h3 id="land-cover-and-land-use-segmentation">Land cover and land use segmentation</h3> <p>Label every pixel: water, built-up, cropland, forest and so on. Land cover maps feed carbon accounting, urban planning and biodiversity studies.</p> <ul> <li> <strong>Models:</strong> UNet, DeepLabV3+, SegFormer, and foundation-model encoders with a segmentation decoder.</li> <li> <strong>Datasets:</strong> LoveDA, DeepGlobe Land Cover, ISPRS Potsdam and Vaihingen, Chesapeake Land Cover, and NLCD in the US.</li> <li> <strong>Metrics:</strong> mean intersection over union (mIoU) and per-class F1. Classes are usually imbalanced, so look at rare classes, not only the average.</li> </ul> <h3 id="change-detection">Change detection</h3> <p>Given two images of the same place at different times, find what changed: new buildings, cleared forest, shrinking glaciers. Deforestation monitoring and urban growth tracking both reduce to this.</p> <ul> <li> <strong>Models:</strong> Siamese networks that encode both images with shared weights and compare the features, and transformer variants.</li> <li> <strong>Datasets:</strong> LEVIR-CD (building changes in high-resolution imagery), OSCD (Onera Satellite Change Detection, Sentinel-2).</li> <li> <strong>Metrics:</strong> F1 and IoU on the “changed” class.</li> <li> <strong>The hard part:</strong> separating real change from seasonal change, different sun angles, and misregistration between the two images.</li> </ul> <h3 id="disaster-mapping-floods-wildfires-and-building-damage">Disaster mapping: floods, wildfires and building damage</h3> <p>Map flooded areas, burn scars or damaged buildings quickly after an event. Responders need maps within hours, so speed and reliability matter as much as accuracy.</p> <ul> <li> <strong>Floods:</strong> SAR is the key input because floods come with clouds. Datasets include Sen1Floods11, MMFlood and ETCI 2021.</li> <li> <strong>Wildfires:</strong> burn scars are visible in short-wave infrared bands. NASA and IBM demonstrated <strong>Prithvi</strong> on burn-scar and flood segmentation.</li> <li> <strong>Building damage:</strong> <strong>xBD</strong> pairs pre- and post-disaster imagery with damage levels from “no damage” to “destroyed” for many disaster types.</li> <li> <strong>Models:</strong> UNet variants, Siamese networks for pre/post pairs, and fine-tuned foundation models.</li> </ul> <h3 id="object-detection-in-satellite-and-aerial-imagery">Object detection in satellite and aerial imagery</h3> <p>Find and count objects such as ships, aircraft, vehicles, storage tanks or solar panels. Objects in overhead images appear at any rotation, so detectors usually predict <strong>oriented</strong> bounding boxes.</p> <ul> <li> <strong>Models:</strong> Oriented R-CNN and rotated YOLO variants.</li> <li> <strong>Datasets:</strong> DOTA, xView, FAIR1M, DIOR, NWPU VHR-10.</li> <li> <strong>Metrics:</strong> mean average precision (mAP).</li> </ul> <h3 id="crop-type-mapping-and-agricultural-monitoring">Crop type mapping and agricultural monitoring</h3> <p>Crops are easiest to tell apart by how they change over a season, so these models read a <strong>time series</strong> of images rather than one image. Related tasks are field boundary delineation and crop yield prediction.</p> <ul> <li> <strong>Models:</strong> temporal CNNs (TempCNN), temporal attention models such as U-TAE, and transformers over pixel time series.</li> <li> <strong>Datasets:</strong> PASTIS (panoptic crop segmentation from Sentinel-2 time series), EuroCrops, ZueriCrop, CropHarvest, and crop-type datasets for Kenya, South Africa and Rwanda.</li> <li> <strong>The hard part:</strong> clouds leave gaps at irregular dates, and models trained in one country often fail in another.</li> </ul> <h3 id="biomass-canopy-height-and-other-regression-tasks">Biomass, canopy height and other regression tasks</h3> <p>Predict a continuous value per pixel: above-ground biomass, canopy height, soil moisture, air quality. These maps are central to carbon accounting.</p> <ul> <li> <strong>Datasets:</strong> BioMassters (Sentinel-1 and -2 to biomass), GlobBiomass, Meta’s canopy height map.</li> <li> <strong>Metrics:</strong> RMSE and MAE. Prediction intervals matter here, because a biomass map without error bars is hard to use for carbon credits (see <a href="#uncertainty-and-reliability">uncertainty</a> below).</li> </ul> <h3 id="super-resolution-cloud-removal-and-data-fusion">Super-resolution, cloud removal and data fusion</h3> <p>Make imagery more usable: sharpen 10 m Sentinel-2 images using high-resolution references, fill cloud-covered pixels using SAR or other dates, or fuse optical and radar data.</p> <ul> <li> <strong>Models:</strong> GANs, diffusion models, and multi-image super-resolution networks.</li> <li> <strong>Datasets:</strong> WorldStrat (paired low- and high-resolution imagery), SEN12MS and SEN12MS-CR (SAR, optical and cloudy optical), cloud-mask datasets such as L8 Biome and L7 Irish.</li> <li> <strong>The caution:</strong> generative models can invent plausible details that are not on the ground. For scientific use, report how outputs were checked.</li> </ul> <h2 id="part-2-weather-and-climate-modeling-problems">Part 2: Weather and climate modeling problems</h2> <p>Weather and climate models learn from gridded fields on a latitude–longitude grid: temperature, wind, humidity and geopotential at many pressure levels. The most common training data is <strong>ERA5</strong>, ECMWF’s hourly global reanalysis at 0.25° (about 31 km) going back to 1940. Climate work also uses <strong>CMIP6</strong>, the archive of climate model simulations behind IPCC reports.</p> <h3 id="medium-range-weather-forecasting">Medium-range weather forecasting</h3> <p>Predict the global atmosphere from 6 hours to about 15 days ahead. This is where machine learning changed the field fastest: ML models now match or beat traditional numerical weather prediction on many standard scores, at a tiny fraction of the compute.</p> <ul> <li> <strong>FourCastNet</strong> (NVIDIA, 2022): a vision transformer that mixes information with Fourier transforms (AFNO).</li> <li> <strong>Pangu-Weather</strong> (Huawei, published in <em>Nature</em>, 2023): a 3D Earth-specific transformer.</li> <li> <strong>GraphCast</strong> (Google DeepMind, <em>Science</em>, 2023): a graph neural network on a mesh around the globe.</li> <li> <strong>FuXi</strong> and <strong>FengWu</strong> (2023): transformer models from Chinese research groups.</li> <li> <strong>GenCast</strong> (Google DeepMind, <em>Nature</em>, 2024): a diffusion model that produces ensembles of forecasts, not one forecast.</li> <li> <strong>Aurora</strong> (Microsoft, <em>Nature</em>, 2025): a foundation model for the atmosphere that is fine-tuned for weather, air quality and ocean waves.</li> <li> <strong>AIFS</strong> (ECMWF): the European centre’s own ML forecast model, run operationally alongside its physics-based model since 2025.</li> </ul> <p>Training and evaluation use <strong>ERA5</strong> and <strong>WeatherBench 2</strong>, Google’s public benchmark. The usual metrics are <strong>RMSE</strong> and the <strong>anomaly correlation coefficient (ACC)</strong> for single forecasts, and the <strong>continuous ranked probability score (CRPS)</strong> for ensembles. Models predict 6 hours ahead and are rolled forward for longer forecasts, so errors accumulate, and many deterministic models produce forecasts that get blurrier with lead time.</p> <p>FourCastNet, Pangu-Weather and ClimaX can be loaded with their released weights in keras-climate.</p> <h3 id="precipitation-nowcasting">Precipitation nowcasting</h3> <p>Predict rain for the next few minutes to a few hours, usually from radar. It matters for flash floods, aviation and outdoor events.</p> <ul> <li> <strong>Models:</strong> <strong>ConvLSTM</strong> (2015), an early and influential deep learning approach; <strong>DGMR</strong> (DeepMind, <em>Nature</em>, 2021), a generative model that forecasters preferred in a blind study; and Google’s <strong>MetNet</strong> family.</li> <li> <strong>Metrics:</strong> critical success index (CSI) at rain-rate thresholds, plus CRPS for probabilistic forecasts.</li> <li> <strong>The trap:</strong> models trained with plain MSE learn to predict blurry, averaged rain fields. They score well on MSE and miss the heavy local rain that matters most.</li> </ul> <h3 id="downscaling">Downscaling</h3> <p>Global climate models run at 50–100 km, but impacts happen at the scale of a city or watershed. <strong>Downscaling</strong> maps coarse fields to fine ones, which is super-resolution for physical variables.</p> <ul> <li> <strong>Models:</strong> UNet-based super-resolution and, increasingly, diffusion models such as NVIDIA’s <strong>CorrDiff</strong>, which generates kilometre-scale weather from coarser inputs.</li> <li> <strong>The hard part:</strong> the high-resolution output should stay physically consistent, and extreme values, the ones that matter for planning, are the hardest to get right.</li> </ul> <h3 id="climate-model-emulation-and-projection">Climate model emulation and projection</h3> <p>Full climate simulations are very expensive. An <strong>emulator</strong> learns to reproduce a climate model’s output, for example the temperature and rainfall response to an emissions scenario, at a fraction of the cost, so many scenarios can be explored.</p> <ul> <li> <strong>Benchmarks:</strong> <strong>ClimateBench</strong> asks models to predict climate under future emissions from training simulations.</li> <li> <strong>Models:</strong> <strong>ClimaX</strong> (Microsoft, 2023) pretrains on CMIP6 and fine-tunes for forecasting, projection and downscaling. <strong>NeuralGCM</strong> (Google, <em>Nature</em>, 2024) is a hybrid that combines a physics-based dynamical core with learned components and can run stable multi-decade simulations.</li> <li> <strong>The hard part:</strong> the future climate is outside the training data by definition, which is exactly where pure ML models are least trustworthy.</li> </ul> <h3 id="extreme-events-cyclones-and-sea-surface-temperature">Extreme events, cyclones and sea surface temperature</h3> <p>Detect and predict tropical cyclones, heatwaves, atmospheric rivers and marine heatwaves. Typical tasks include estimating cyclone wind speed from satellite images, tracking storms, and forecasting sea surface temperature.</p> <ul> <li> <strong>Datasets:</strong> NASA’s tropical cyclone wind estimation dataset, Digital Typhoon, and ERA5 and satellite sea-surface temperature products.</li> <li> <strong>The hard part:</strong> extremes are rare by definition, so there are few training examples, and they are exactly the cases users care about.</li> </ul> <h3 id="time-series-forecasting-of-climate-variables">Time-series forecasting of climate variables</h3> <p>Many applications need forecasts at a point or a station rather than on a global grid: temperature, solar irradiance for power plants, river flow, air quality.</p> <ul> <li> <strong>Models:</strong> PatchTST, TimesNet, the Temporal Fusion Transformer (TFT), N-BEATS, DLinear, Informer and Autoformer, all available in keras-climate.</li> <li> <strong>Tip:</strong> compare with simple baselines. On many climate series, a linear model such as DLinear or a seasonal average is surprisingly hard to beat.</li> </ul> <h2 id="part-3-ideas-that-cut-across-both-fields">Part 3: Ideas that cut across both fields</h2> <h3 id="geospatial-foundation-models">Geospatial foundation models</h3> <p>Labels are scarce in Earth observation, but unlabelled imagery is almost unlimited. <strong>Foundation models</strong> are pretrained on huge unlabelled archives, usually with masked autoencoding or contrastive learning, and then fine-tuned with a small labelled set.</p> <ul> <li> <strong>For imagery:</strong> <strong>Prithvi</strong> (NASA and IBM, trained on Harmonized Landsat-Sentinel time series), SatMAE, Scale-MAE (handles different ground resolutions), <strong>CROMA</strong> (joint SAR and optical), <strong>Clay</strong> (works across sensors with different bands), SSL4EO-S12, AnySat and SatCLIP (location embeddings).</li> <li> <strong>For weather and climate:</strong> ClimaX, Aurora and Prithvi WxC.</li> </ul> <p>In practice, fine-tuning a foundation model usually beats training from scratch when you have few labels. Check that the model was pretrained on bands and resolutions similar to yours.</p> <h3 id="physics-informed-machine-learning-and-neural-operators">Physics-informed machine learning and neural operators</h3> <p>Physical systems obey conservation laws. <strong>Physics-informed neural networks (PINNs)</strong> add the governing equations to the loss. <strong>Neural operators</strong> such as the Fourier Neural Operator learn mappings between whole fields and can be evaluated at different resolutions. AFNO, the Fourier mixer in FourCastNet, comes from this line of work. My library <a href="/projects/15_keras_sciml/">Keras-SciML</a> implements FNO, DeepONet, PINNs and PINO for Keras 3.</p> <h3 id="uncertainty-and-reliability">Uncertainty and reliability</h3> <p>A forecast or map is only useful if users know how much to trust it. Weather centres have long issued ensembles for this reason, and ML has followed with diffusion ensembles such as GenCast. For Earth-observation maps, <strong>conformal prediction</strong> can add error bars with a coverage guarantee to an already trained model; I show how in <a href="/blog/2026/conformal-prediction-keras/">Conformal Prediction in Keras</a>.</p> <p>Two more reliability problems are common in this field:</p> <ul> <li> <strong>Distribution shift:</strong> a model trained on European farms or one satellite sensor often fails elsewhere. Evaluate on regions and years held out from training, not on random patches.</li> <li> <strong>Spatial leakage:</strong> neighbouring patches are almost identical, so a random train/test split overstates accuracy. Split by region or tile.</li> </ul> <p>I write more about this in <a href="/reliable-ml/">Reliable Machine Learning</a>.</p> <h2 id="how-to-get-started">How to get started</h2> <ol> <li> <strong>Start with a small benchmark.</strong> EuroSAT for imagery, or a single variable from ERA5 or WeatherBench 2 for weather, is enough to learn the data formats.</li> <li> <strong>Use a pretrained backbone.</strong> Fine-tune Prithvi, SSL4EO-S12 or CROMA rather than training from scratch.</li> <li> <strong>Use a geospatial data library.</strong> TorchGeo for PyTorch, or the Keras port of it in keras-climate, handles projections, tiling and band stacking that are tedious to write yourself.</li> <li> <strong>Split by space and time,</strong> and compare with simple baselines before claiming a win.</li> <li> <strong>Report uncertainty</strong> alongside accuracy.</li> </ol> <p>To try the models in this guide on TensorFlow, JAX or PyTorch, see my tutorial: <a href="/blog/2026/climate-earth-observation-models-keras/">Prithvi, FourCastNet and ClimaX in Keras 3</a>.</p> <h2 id="faq">FAQ</h2> <h3 id="how-is-deep-learning-used-in-climate-science">How is deep learning used in climate science?</h3> <p>Mainly in four ways: forecasting weather faster than physics-based models (GraphCast, Pangu-Weather, FourCastNet), emulating expensive climate models to explore many scenarios (ClimaX, NeuralGCM), downscaling coarse climate projections to local scales, and mapping the Earth from satellites to measure forests, crops, floods and emissions.</p> <h3 id="what-is-the-difference-between-earth-observation-and-climate-modeling">What is the difference between Earth observation and climate modeling?</h3> <p>Earth observation learns from satellite and aerial images to describe the surface as it is: land cover, damage, crops. Climate and weather modeling learns from physical fields to predict how the atmosphere and oceans will evolve. Earth observation provides much of the evidence that climate models are checked against.</p> <h3 id="which-ai-weather-model-is-the-best">Which AI weather model is the best?</h3> <p>It depends on the variable, the lead time and whether you need a single forecast or an ensemble. GraphCast, Pangu-Weather, FuXi and GenCast all score well on WeatherBench 2, whose public scorecards are the fairest place to compare them. Probabilistic models such as GenCast are better when the uncertainty of the forecast matters.</p> <h3 id="what-datasets-are-used-for-deep-learning-in-earth-observation">What datasets are used for deep learning in Earth observation?</h3> <p>Common starting points are EuroSAT and BigEarthNet for classification, LoveDA and DeepGlobe for segmentation, LEVIR-CD and OSCD for change detection, xBD and Sen1Floods11 for disasters, DOTA and xView for object detection, and PASTIS for crop mapping.</p> <h3 id="what-is-era5">What is ERA5?</h3> <p>ERA5 is ECMWF’s global atmospheric reanalysis: a best estimate of past weather, made by combining observations with a weather model. It is hourly, at about 31 km resolution, from 1940 to the present. Most ML weather models are trained on it.</p> <h3 id="can-i-use-these-models-without-pytorch">Can I use these models without PyTorch?</h3> <p>Most were released in PyTorch or JAX. <a href="https://github.com/anas-rz/keras-climate" rel="external nofollow noopener" target="_blank">keras-climate</a> ports Prithvi, FourCastNet, ClimaX, Pangu-Weather, CROMA, SegFormer and others to Keras 3 with their released weights, so they run on TensorFlow, JAX or PyTorch.</p> </div> </article> </div> </div> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Muhammad Anas Raza. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script defer src="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.min.js" integrity="sha256-lo/r+jQ81wWrxdIiiiEEd538z4+dTJTt+leOuAS7GCw=" crossorigin="anonymous"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-publications",
+          title: "publications",
+          description: "12 papers (7 first-author) with 250+ citations, including a Best Poster Award at IEEE IJCB 2024 and Q1 journals. Newest first.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-projects",
+          title: "projects",
+          description: "Each project starts with the problem it solves and the measured result. Every number links back to a paper, a DOI, or a public repository.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-repositories",
+          title: "repositories",
+          description: "Open-source libraries you can install today: media forensics, attention in Rust, graph neural networks, vision models, and scientific ML on TensorFlow, PyTorch, and JAX.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/repositories/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "CV of Muhammad Anas Raza: Ph.D. research at Oakland University, ML systems and LLM agent projects, 12 publications, awards, and technical skills.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "nav-blog",
+          title: "blog",
+          description: "Practical notes on reliable machine learning: uncertainty quantification, calibration, conformal prediction, ML testing, and fast inference.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-personal",
+          title: "personal",
+          description: "Away from the keyboard: Muhammad Anas Raza on reading self-help, humour and history, always learning, boxing with Dragon Gate Martial Arts at Oakland University, and training for 20 pull-ups.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/personal/";
+          },
+        },{id: "post-deep-learning-for-climate-and-earth-observation-a-guide-to-the-problems-models-and-datasets",
+        
+          title: "Deep Learning for Climate and Earth Observation: A Guide to the Problems, Models...",
+        
+        description: "A practical map of deep learning for climate science and Earth observation: land cover, change detection, flood and wildfire mapping, crop monitoring, weather forecasting, nowcasting, downscaling and climate emulation, with the models, datasets and metrics for each.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/deep-learning-climate-earth-observation/";
+          
+        },
+      },{id: "post-prithvi-fourcastnet-and-climax-in-keras-3-climate-and-satellite-deep-learning-on-tensorflow-jax-or-pytorch",
+        
+          title: "Prithvi, FourCastNet and ClimaX in Keras 3: Climate and Satellite Deep Learning on...",
+        
+        description: "Load NASA/IBM Prithvi, FourCastNet, ClimaX, Pangu-Weather and other climate and Earth-observation models in Keras 3 with real pretrained weights, and fine-tune them on Sentinel-2 using TensorFlow, JAX or PyTorch.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/climate-earth-observation-models-keras/";
+          
+        },
+      },{id: "post-reliable-machine-learning-how-i-make-ml-systems-trustworthy-in-production",
+        
+          title: "Reliable Machine Learning: How I Make ML Systems Trustworthy in Production",
+        
+        description: "How I make machine learning reliable in production: uncertainty quantification, calibration, conformal prediction, numerical parity testing, ML bug localization and repair, robustness and fairness audits.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/reliable-ml/";
+          
+        },
+      },{id: "post-conformal-prediction-in-keras-error-bars-with-a-guarantee",
+        
+          title: "Conformal Prediction in Keras: Error Bars With a Guarantee",
+        
+        description: "Add prediction intervals and prediction sets with guaranteed coverage to any trained Keras 3 model in a few lines, without retraining, using split conformal prediction and keras-proba.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/conformal-prediction-keras/";
+          
+        },
+      },{id: "projects-deeptrans-anomaly-detection-for-server-telemetry",
+          title: 'DeepTrAnS: Anomaly Detection for Server Telemetry',
+          description: "Unsupervised anomaly detection for server telemetry with 99.81% F1, ahead of TranAD, DAGMM, and OmniAnomaly (ICSC 2025).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/10_deeptrans/";
+            },},{id: "projects-real-time-food-delivery-platform",
+          title: 'Real-Time Food Delivery Platform',
+          description: "GraphQL backend with sub-second live order updates, a React 19 web client, and two React Native/Expo mobile apps for customers and managers.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/11_restaurant_platform/";
+            },},{id: "projects-pharmacy-point-of-sale-on-aws",
+          title: 'Pharmacy Point of Sale on AWS',
+          description: "Point-of-sale and inventory backend for a medical store: AWS S3 streaming uploads, MongoDB sales analytics, customer credit ledgers, and 5 user roles.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/12_medical_pos/";
+            },},{id: "projects-forensix-media-forensics-platform",
+          title: 'ForensiX: Media Forensics Platform',
+          description: "41 models for deepfake images, video, cloned voices, and forged KYC documents behind one API, with C2PA provenance, calibrated verdicts, fairness audits, and signed evidence reports.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/13_forensix/";
+            },},{id: "projects-keras-bio-biological-foundation-models",
+          title: 'Keras-Bio: Biological Foundation Models',
+          description: "Protein and DNA foundation models (ESM-2, ProtT5, DNABERT, HyenaDNA, ESMFold) on TensorFlow, PyTorch, and JAX through Keras 3.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/14_keras_bio/";
+            },},{id: "projects-keras-sciml-scientific-machine-learning",
+          title: 'Keras-SciML: Scientific Machine Learning',
+          description: "Fourier Neural Operators, DeepONet, PINN, and PINO with differentiable PDE operators and physics losses, tested on 3 backends and 3 Python versions.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/15_keras_sciml/";
+            },},{id: "projects-selfheal-ragfix-amp-transbug-repairing-ai-code",
+          title: 'SelfHeal, RAGFix &amp;amp; TransBug: Repairing AI Code',
+          description: "Automated repair for LLM agents and deep learning code: 16.21% higher repair rate than SWE-Agent (EASE 2026), +11.0% for Llama 3-8B on HumanEvalFix (IEEE BigData 2024).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/16_llm_agent_repair/";
+            },},{id: "projects-multi-vendor-shopping-mall-app-flutter",
+          title: 'Multi-Vendor Shopping Mall App (Flutter)',
+          description: "Cross-platform Flutter app with three roles (mall owner, shop owner, shopper), reactive state management, and English/Urdu localization.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/17_flutter_mall/";
+            },},{id: "projects-attention-rs-attention-mechanisms-in-rust",
+          title: 'attention-rs: Attention Mechanisms in Rust',
+          description: "38+ attention mechanisms in pure Rust on candle, matching PyTorch on all 124 parity tests, with serving KV caches, FlashAttention-2, and a zero-copy PyTorch-to-Rust bridge.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/18_attention_rs/";
+            },},{id: "projects-keras-proba-uncertainty-for-keras-3",
+          title: 'Keras-Proba: Uncertainty for Keras 3',
+          description: "Calibrated probabilities, error bars, and conformal prediction sets with a provable coverage guarantee for any Keras 3 model, on TensorFlow, JAX, and PyTorch. 200+ tests per backend.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/19_keras_proba/";
+            },},{id: "projects-timm-cpp-vision-model-inference-in-c",
+          title: 'timm.cpp: Vision Model Inference in C++',
+          description: "106 PyTorch/timm vision models running in pure C++ with up to 25.8× faster cold start and 3.4–5.8× smaller weights. No Python at runtime.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_timm_cpp/";
+            },},{id: "projects-k3node-graph-neural-networks-on-any-backend",
+          title: 'K3Node: Graph Neural Networks on Any Backend',
+          description: "Matches the full PyTorch Geometric public API on TensorFlow, PyTorch, and JAX: 65+ conv layers, 5 pretrained foundation models, and 700+ tests per backend.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/2_k3node/";
+            },},{id: "projects-k3im-keras-3-image-models",
+          title: 'K3IM: Keras 3 Image Models',
+          description: "50+ vision and spatiotemporal architectures for 1D, 2D, and 3D data, implemented from scratch for TensorFlow, PyTorch, and JAX.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/3_k3im/";
+            },},{id: "projects-keras-climate-amp-keras-geo",
+          title: 'Keras-Climate &amp;amp; keras-geo',
+          description: "Earth observation, climate forecasting, and weather nowcasting on any backend, including the NASA/IBM Prithvi geospatial foundation model in Keras 3.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/4_keras_climate/";
+            },},{id: "projects-k3-addons-advanced-multi-backend-components",
+          title: 'K3 Addons: Advanced Multi-Backend Components',
+          description: "Specialized neural network layers, attention mechanisms (MobileViT, CBAM, ECA), and custom loss functions engineered for Keras 3.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/5_k3_addons/";
+            },},{id: "projects-automas-generating-working-multi-agent-systems",
+          title: 'AutoMAS: Generating Working Multi-Agent Systems',
+          description: "Turns a plain-English description into a working multi-agent system: 82.75% Pass@1 across 91 real-world agentic systems (IEEE QRS 2026).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/6_automas/";
+            },},{id: "projects-neurogenesis-architecture-search-guided-by-llms",
+          title: 'NeuroGenesis: Architecture Search Guided by LLMs',
+          description: "Neural architecture search that reasons instead of guessing: 4 data modalities, 20 candidate backbones, and results that match or beat AutoKeras and AutoTS in far less search time (IEEE QRS 2026).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/7_neurogenesis/";
+            },},{id: "projects-locatorgraph-finding-bugs-in-deep-learning-code",
+          title: 'LocatorGraph: Finding Bugs in Deep Learning Code',
+          description: "Graph neural networks that pinpoint the exact faulty node in a model&#39;s computation graph: 89.46% AUC on bug identification across 152 sequence models (Empirical Software Engineering 2025).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/8_locatorgraph/";
+            },},{id: "projects-ruleboost-amp-multimodal-deepfake-forensics",
+          title: 'RuleBoost &amp;amp; Multimodal Deepfake Forensics',
+          description: "Best Poster Award at IEEE IJCB 2024 and a 137-citation CVPRW paper: deepfake detectors benchmarked on 100K+ videos, with up to 96.19% AUC.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_ruleboost_deepfake/";
+            },},{
+        id: 'social-cv',
+        title: 'CV',
+        section: 'Socials',
+        handler: () => {
+          window.open("/assets/pdf/resume.pdf", "_blank");
+        },
+      },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%6D%65%6D%61%6E%61%73%72%61%7A%61@%67%6D%61%69%6C.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=t6CivfwAAAAJ", "_blank");
+        },
+      },{
+        id: 'social-whatsapp',
+        title: 'whatsapp',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://wa.me/12487596730", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/anas-rz", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/memanasraza", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
