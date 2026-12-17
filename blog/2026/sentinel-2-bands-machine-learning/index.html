@@ -1,0 +1,346 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta name="google-site-verification" content="RXnhTtiPhUtnJEQEO_UzWLo_rZDrMnFT1_TrdTbHgac"> <meta http-equiv="Permissions-Policy" content="interest-cohort=()"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title>Sentinel-2 Bands, NDVI &amp; Preprocessing for Deep Learning</title> <meta name="author" content="Muhammad Anas Raza"> <meta name="description" content="Every Sentinel-2 band with its wavelength, resolution and use, the band combinations and spectral indices (NDVI, NDWI, NBR) that matter, and how to download and preprocess Sentinel-2 L2A data in Python for deep learning, including the 2022 reflectance offset."> <meta name="keywords" content="Sentinel-2 bands, Sentinel-2 band combinations, Sentinel-2 NDVI, Sentinel-2 bands resolution, Sentinel-2 band wavelengths, Sentinel-2 L1C vs L2A, Sentinel-2 scene classification layer, Sentinel-2 cloud mask, Sentinel-2 reflectance scale factor, BOA_ADD_OFFSET, processing baseline 04.00, download Sentinel-2 Python, pystac-client Sentinel-2, NDWI, NBR, spectral indices, Sentinel-2 deep learning, satellite imagery machine learning, Muhammad Anas Raza"> <meta property="og:site_name" content="Muhammad Anas Raza"> <meta property="og:type" content="article"> <meta property="og:title" content="Sentinel-2 Bands, NDVI &amp; Preprocessing for Deep Learning"> <meta property="og:url" content="https://anas-rz.github.io/blog/2026/sentinel-2-bands-machine-learning/"> <meta property="og:description" content="Every Sentinel-2 band with its wavelength, resolution and use, the band combinations and spectral indices (NDVI, NDWI, NBR) that matter, and how to download and preprocess Sentinel-2 L2A data in Python for deep learning, including the 2022 reflectance offset."> <meta property="og:image" content="https://anas-rz.github.io/assets/img/prof_pic_future.jpg"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Sentinel-2 Bands, NDVI &amp; Preprocessing for Deep Learning"> <meta name="twitter:description" content="Every Sentinel-2 band with its wavelength, resolution and use, the band combinations and spectral indices (NDVI, NDWI, NBR) that matter, and how to download and preprocess Sentinel-2 L2A data in Python for deep learning, including the 2022 reflectance offset."> <meta name="twitter:image" content="https://anas-rz.github.io/assets/img/prof_pic_future.jpg"> <script type="application/ld+json">
+    {
+        "author":
+        {
+            "@type": "Person",
+            "name": "Muhammad Anas Raza"
+        },
+        "url": "https://anas-rz.github.io/blog/2026/sentinel-2-bands-machine-learning/",
+        "@type": "BlogPosting",
+        "description": "Every Sentinel-2 band with its wavelength, resolution and use, the band combinations and spectral indices (NDVI, NDWI, NBR) that matter, and how to download and preprocess Sentinel-2 L2A data in Python for deep learning, including the 2022 reflectance offset.",
+        "headline": "Sentinel-2 Bands, NDVI & Preprocessing for Deep Learning",
+        
+        "sameAs": [null,"https://scholar.google.com/citations?user=t6CivfwAAAAJ","https://wa.me/12487596730","https://github.com/anas-rz","https://www.linkedin.com/in/memanasraza"],
+        
+        "name": "Muhammad Anas Raza",
+        "@context": "https://schema.org"
+    }
+  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.css" integrity="sha256-zTN0r+0OKaIv2xqeNNIYxNk0pWJ6+IqPGc1iDgVzWF0=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=f0b101217084a90093badfe99ff9a7d1"> <link rel="canonical" href="https://anas-rz.github.io/blog/2026/sentinel-2-bands-machine-learning/"> <script src="/assets/js/theme.js?v=7af685e2ba20b37fef545c97b8064050"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Muhammad Anas</span> Raza </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">projects </a> </li> <li class="nav-item "> <a class="nav-link" href="/repositories/">repositories </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item active"> <a class="nav-link" href="/blog/">blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/personal/">personal </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="row"> <div class="col-sm-3"> <nav id="toc-sidebar" class="sticky-top toc toc-sidebar" aria-label="Table of contents" data-toc-collapse="expanded" data-toc-collapse-depth=""></nav> </div> <div class="col-sm-9"> <div class="post"> <header class="post-header"> <h1 class="post-title">Sentinel-2 Bands Explained for Machine Learning: Band Table, NDVI, Composites and Preprocessing in Python</h1> <p class="post-meta"> Created on December 16, 2026 , last updated on December 17, 2026 </p> <p class="post-tags"> <a href="/blog/2026"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a> </p> </header> <article class="post-content"> <div id="markdown-content"> <p>Sentinel-2 is the most widely used free satellite imagery for machine learning. It images all land on Earth every five days at up to 10 m resolution in 13 spectral bands, and most Earth-observation benchmarks, from EuroSAT to BigEarthNet, are built on it.</p> <p>This guide covers what each band measures, which band combinations and indices are worth knowing, and how to get Sentinel-2 data into a model correctly. The last part includes a reflectance-scaling mistake that silently corrupts many datasets, which I ran into in public data while writing this post.</p> <h2 id="sentinel-2-at-a-glance">Sentinel-2 at a glance</h2> <ul> <li> <strong>Satellites:</strong> Sentinel-2A (launched 2015), 2B (2017) and 2C (2024), run by the European Space Agency for the EU’s Copernicus programme.</li> <li> <strong>Sensor:</strong> the MultiSpectral Instrument (MSI), with 13 bands from visible to short-wave infrared.</li> <li> <strong>Resolution:</strong> 10 m, 20 m or 60 m depending on the band.</li> <li> <strong>Revisit:</strong> every 5 days at the equator with two satellites in orbit, more often at higher latitudes.</li> <li> <strong>Swath:</strong> 290 km.</li> <li> <strong>Cost:</strong> free and open, including for commercial use.</li> </ul> <h2 id="sentinel-2-bands-wavelengths-resolution-and-uses">Sentinel-2 bands: wavelengths, resolution and uses</h2> <div class="table-responsive"> <table> <thead> <tr> <th>Band</th> <th>Name</th> <th>Central wavelength</th> <th>Resolution</th> <th>Main uses</th> </tr> </thead> <tbody> <tr> <td>B1</td> <td>Coastal aerosol</td> <td>443 nm</td> <td>60 m</td> <td>Aerosols, atmospheric correction</td> </tr> <tr> <td>B2</td> <td>Blue</td> <td>492 nm</td> <td>10 m</td> <td>True colour, water, soil</td> </tr> <tr> <td>B3</td> <td>Green</td> <td>560 nm</td> <td>10 m</td> <td>True colour, water (NDWI), vegetation vigour</td> </tr> <tr> <td>B4</td> <td>Red</td> <td>665 nm</td> <td>10 m</td> <td>True colour, chlorophyll absorption (NDVI)</td> </tr> <tr> <td>B5</td> <td>Red edge 1</td> <td>704 nm</td> <td>20 m</td> <td>Vegetation stress, chlorophyll content</td> </tr> <tr> <td>B6</td> <td>Red edge 2</td> <td>740 nm</td> <td>20 m</td> <td>Vegetation type and health</td> </tr> <tr> <td>B7</td> <td>Red edge 3</td> <td>783 nm</td> <td>20 m</td> <td>Leaf area, canopy structure</td> </tr> <tr> <td>B8</td> <td>NIR</td> <td>833 nm</td> <td>10 m</td> <td>Vegetation, biomass, water boundaries (NDVI)</td> </tr> <tr> <td>B8A</td> <td>Narrow NIR</td> <td>865 nm</td> <td>20 m</td> <td>Vegetation, a cleaner NIR for red-edge indices</td> </tr> <tr> <td>B9</td> <td>Water vapour</td> <td>945 nm</td> <td>60 m</td> <td>Atmospheric water vapour</td> </tr> <tr> <td>B10</td> <td>Cirrus</td> <td>1374 nm</td> <td>60 m</td> <td>Cirrus cloud detection only (L1C only)</td> </tr> <tr> <td>B11</td> <td>SWIR 1</td> <td>1614 nm</td> <td>20 m</td> <td>Moisture, snow vs cloud, built-up areas, burn scars</td> </tr> <tr> <td>B12</td> <td>SWIR 2</td> <td>2202 nm</td> <td>20 m</td> <td>Burn scars (NBR), geology, soil moisture</td> </tr> </tbody> </table> </div> <p>Wavelengths are Sentinel-2A central wavelengths from ESA and NASA’s MSI documentation. They differ by a few nanometres between satellites (and about 17 nm in B12).</p> <p><strong>For machine learning,</strong> the useful set is usually the 10 m and 20 m bands: B2–B8, B8A, B11 and B12. B1, B9 and B10 describe the atmosphere rather than the surface, and they are coarse at 60 m. Some benchmarks still include them; EuroSAT, for example, ships all 13 bands.</p> <h2 id="l1c-vs-l2a-which-product-to-use">L1C vs L2A: which product to use</h2> <ul> <li> <strong>Level-1C (L1C):</strong> top-of-atmosphere reflectance. The light reaching the satellite, including haze and atmospheric scattering. 13 bands.</li> <li> <strong>Level-2A (L2A):</strong> bottom-of-atmosphere (surface) reflectance, corrected for the atmosphere with ESA’s Sen2Cor processor. 12 bands (B10 is dropped) plus a <strong>Scene Classification Layer (SCL)</strong> with a cloud and land-cover class for each pixel.</li> </ul> <p>Use <strong>L2A</strong> for most work. Surface reflectance is comparable across dates and places, which matters when a model is trained on one season or region and used on another. One exception: if you fine-tune a pretrained model, use the same product level it was pretrained on. Several self-supervised Sentinel-2 backbones were pretrained on L1C.</p> <h2 id="band-combinations-composites">Band combinations (composites)</h2> <p>A composite maps three bands to the red, green and blue channels of an image. They are for people, not models, but they are the quickest way to check your data.</p> <div class="table-responsive"> <table> <thead> <tr> <th>Composite</th> <th>Bands (R, G, B)</th> <th>What it shows</th> </tr> </thead> <tbody> <tr> <td>Natural colour</td> <td>B4, B3, B2</td> <td>What the eye would see</td> </tr> <tr> <td>Colour infrared</td> <td>B8, B4, B3</td> <td>Vegetation in bright red; the classic vegetation view</td> </tr> <tr> <td>Short-wave infrared</td> <td>B12, B8A, B4</td> <td>Vegetation in green, moisture and burn scars</td> </tr> <tr> <td>Agriculture</td> <td>B11, B8, B2</td> <td>Healthy crops in bright green</td> </tr> <tr> <td>Geology</td> <td>B12, B11, B2</td> <td>Rock and mineral differences</td> </tr> <tr> <td>Burn scars</td> <td>B12, B8, B4</td> <td>Fresh burn scars in dark red</td> </tr> </tbody> </table> </div> <h2 id="spectral-indices-ndvi-ndwi-nbr-and-more">Spectral indices: NDVI, NDWI, NBR and more</h2> <p>A spectral index combines bands into one number per pixel that highlights a property such as vegetation or water. Most are <strong>normalised differences</strong>, $(A - B) / (A + B)$, which range from −1 to 1.</p> <div class="table-responsive"> <table> <thead> <tr> <th>Index</th> <th>Formula (Sentinel-2 bands)</th> <th>Highlights</th> </tr> </thead> <tbody> <tr> <td>NDVI</td> <td>(B8 − B4) / (B8 + B4)</td> <td>Green vegetation</td> </tr> <tr> <td>NDWI</td> <td>(B3 − B8) / (B3 + B8)</td> <td>Open water</td> </tr> <tr> <td>MNDWI</td> <td>(B3 − B11) / (B3 + B11)</td> <td>Water, including in built-up areas</td> </tr> <tr> <td>NDBI</td> <td>(B11 − B8) / (B11 + B8)</td> <td>Built-up areas</td> </tr> <tr> <td>NBR</td> <td>(B8 − B12) / (B8 + B12)</td> <td>Burn severity, when compared before and after a fire</td> </tr> <tr> <td>NDRE</td> <td>(B8A − B5) / (B8A + B5)</td> <td>Chlorophyll in dense crops, where NDVI saturates</td> </tr> <tr> <td>NDSI</td> <td>(B3 − B11) / (B3 + B11)</td> <td>Snow and ice</td> </tr> <tr> <td>EVI</td> <td>2.5 (B8 − B4) / (B8 + 6 B4 − 7.5 B2 + 1)</td> <td>Vegetation, less saturated than NDVI</td> </tr> </tbody> </table> </div> <p>NDSI and MNDWI share a formula; snow and water are separated by context and thresholds. EVI is only correct on reflectance values between 0 and 1, so scale the data first (see below).</p> <p><strong>Do indices help deep learning models?</strong> A deep network can in principle learn any band ratio itself. In practice, adding NDVI or NDWI as extra input channels often helps when training data is small, and it rarely hurts. With large datasets or a pretrained backbone, the benefit usually disappears. Try it on a validation set rather than assuming either way.</p> <h2 id="download-sentinel-2-data-in-python">Download Sentinel-2 data in Python</h2> <p>Sentinel-2 L2A is hosted as cloud-optimised GeoTIFFs by several free services, including the Copernicus Data Space Ecosystem, Microsoft’s Planetary Computer and Element 84’s Earth Search on AWS. All of them expose a <strong>STAC</strong> catalogue, a standard search API. This example uses Earth Search, which needs no account:</p> <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="n">numpy</span> <span class="k">as</span> <span class="n">np</span>
+<span class="kn">import</span> <span class="n">rasterio</span>
+<span class="kn">from</span> <span class="n">rasterio.enums</span> <span class="kn">import</span> <span class="n">Resampling</span>
+<span class="kn">from</span> <span class="n">rasterio.windows</span> <span class="kn">import</span> <span class="n">Window</span>
+<span class="kn">from</span> <span class="n">pystac_client</span> <span class="kn">import</span> <span class="n">Client</span>
+
+<span class="n">catalog</span> <span class="o">=</span> <span class="n">Client</span><span class="p">.</span><span class="nf">open</span><span class="p">(</span><span class="sh">"</span><span class="s">https://earth-search.aws.element84.com/v1</span><span class="sh">"</span><span class="p">)</span>
+<span class="n">search</span> <span class="o">=</span> <span class="n">catalog</span><span class="p">.</span><span class="nf">search</span><span class="p">(</span>
+    <span class="n">collections</span><span class="o">=</span><span class="p">[</span><span class="sh">"</span><span class="s">sentinel-2-l2a</span><span class="sh">"</span><span class="p">],</span>
+    <span class="n">bbox</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">83.25</span><span class="p">,</span> <span class="mf">42.65</span><span class="p">,</span> <span class="o">-</span><span class="mf">83.15</span><span class="p">,</span> <span class="mf">42.70</span><span class="p">],</span>      <span class="c1"># lon/lat box
+</span>    <span class="n">datetime</span><span class="o">=</span><span class="sh">"</span><span class="s">2025-06-01/2025-08-31</span><span class="sh">"</span><span class="p">,</span>
+    <span class="n">query</span><span class="o">=</span><span class="p">{</span><span class="sh">"</span><span class="s">eo:cloud_cover</span><span class="sh">"</span><span class="p">:</span> <span class="p">{</span><span class="sh">"</span><span class="s">lt</span><span class="sh">"</span><span class="p">:</span> <span class="mi">10</span><span class="p">}},</span>
+<span class="p">)</span>
+<span class="n">item</span> <span class="o">=</span> <span class="nf">next</span><span class="p">(</span><span class="n">search</span><span class="p">.</span><span class="nf">items</span><span class="p">())</span>
+
+<span class="n">BANDS</span> <span class="o">=</span> <span class="p">[</span><span class="sh">"</span><span class="s">blue</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">green</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">red</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">nir</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">rededge1</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">swir16</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">swir22</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">scl</span><span class="sh">"</span><span class="p">]</span>
+
+<span class="k">def</span> <span class="nf">read</span><span class="p">(</span><span class="n">asset</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">256</span><span class="p">):</span>
+    <span class="c1"># Read a fixed 2.56 km crop in the tile (not the bbox); 20 m bands are upsampled.
+</span>    <span class="k">with</span> <span class="n">rasterio</span><span class="p">.</span><span class="nf">open</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">assets</span><span class="p">[</span><span class="n">asset</span><span class="p">].</span><span class="n">href</span><span class="p">)</span> <span class="k">as</span> <span class="n">src</span><span class="p">:</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">/</span> <span class="n">src</span><span class="p">.</span><span class="n">res</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>                   <span class="c1"># 1 for 10 m bands, 0.5 for 20 m
+</span>        <span class="n">win</span> <span class="o">=</span> <span class="nc">Window</span><span class="p">(</span><span class="mi">5000</span> <span class="o">*</span> <span class="n">f</span><span class="p">,</span> <span class="mi">5000</span> <span class="o">*</span> <span class="n">f</span><span class="p">,</span> <span class="n">size</span> <span class="o">*</span> <span class="n">f</span><span class="p">,</span> <span class="n">size</span> <span class="o">*</span> <span class="n">f</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">src</span><span class="p">.</span><span class="nf">read</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="n">win</span><span class="p">,</span> <span class="n">out_shape</span><span class="o">=</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">),</span>
+                        <span class="n">resampling</span><span class="o">=</span><span class="n">Resampling</span><span class="p">.</span><span class="n">nearest</span><span class="p">)</span>
+
+<span class="n">dn</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">stack</span><span class="p">([</span><span class="nf">read</span><span class="p">(</span><span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">BANDS</span><span class="p">],</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">).</span><span class="nf">astype</span><span class="p">(</span><span class="sh">"</span><span class="s">float32</span><span class="sh">"</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="n">dn</span><span class="p">.</span><span class="n">shape</span><span class="p">)</span>                               <span class="c1"># (256, 256, 8)
+</span></code></pre></div></div> <p>Install the dependencies with <code class="language-plaintext highlighter-rouge">pip install pystac-client rasterio</code>. Only the requested window is downloaded, not the whole 110 km tile. Nearest-neighbour resampling keeps the example short. For reflectance bands, bilinear resampling gives smoother results, but always use nearest for the SCL layer, because its values are class labels.</p> <h2 id="convert-to-reflectance-and-the-2022-offset-trap">Convert to reflectance, and the 2022 offset trap</h2> <p>Sentinel-2 pixels are stored as integers (“digital numbers”). To get reflectance between 0 and 1 you divide by 10,000. Since <strong>processing baseline 04.00 (25 January 2022)</strong>, ESA also adds an offset of 1,000 to L1C and L2A values (<code class="language-plaintext highlighter-rouge">RADIO_ADD_OFFSET</code> and <code class="language-plaintext highlighter-rouge">BOA_ADD_OFFSET</code>), so that very dark pixels are not clipped at zero. For those products the conversion is:</p> \[\text{reflectance} = \frac{\text{DN} - 1000}{10000}\] <p>Older products have no offset. If you mix scenes from before and after 2022 and divide everything by 10,000, every newer image is brighter by 0.1 reflectance. A model trained on such data learns a difference that has nothing to do with the ground.</p> <p>The trap goes further: <strong>some data providers have already removed the offset for you.</strong> Earth Search marks this with the property <code class="language-plaintext highlighter-rouge">earthsearch:boa_offset_applied</code>. In the scenes I checked, that flag was <code class="language-plaintext highlighter-rouge">True</code>, but the band metadata still listed an offset of −0.1. Following the band metadata gave a red reflectance of <strong>−0.08</strong> and an NDVI of <strong>1.6</strong>, both physically impossible. Dividing by 10,000 alone gave red at 0.02 and an NDVI of 0.88, normal for summer vegetation. So:</p> <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">baseline</span> <span class="o">=</span> <span class="nf">float</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">properties</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="sh">"</span><span class="s">s2:processing_baseline</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">0</span><span class="sh">"</span><span class="p">))</span>
+<span class="n">offset_done</span> <span class="o">=</span> <span class="n">item</span><span class="p">.</span><span class="n">properties</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="sh">"</span><span class="s">earthsearch:boa_offset_applied</span><span class="sh">"</span><span class="p">,</span> <span class="bp">False</span><span class="p">)</span>
+<span class="n">offset</span> <span class="o">=</span> <span class="mi">1000</span> <span class="nf">if </span><span class="p">(</span><span class="n">baseline</span> <span class="o">&gt;=</span> <span class="mf">4.0</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">offset_done</span><span class="p">)</span> <span class="k">else</span> <span class="mi">0</span>
+<span class="n">reflectance</span> <span class="o">=</span> <span class="p">(</span><span class="n">dn</span><span class="p">[...,</span> <span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">offset</span><span class="p">)</span> <span class="o">/</span> <span class="mi">10000</span>
+<span class="n">scl</span> <span class="o">=</span> <span class="n">dn</span><span class="p">[...,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+</code></pre></div></div> <p><strong>The rule:</strong> read the documentation for your data source, then check the values. Over vegetation, red reflectance should be a few hundredths and NIR around 0.3–0.5. With ESA’s own post-2022 products, DN 0 is reserved for no-data and almost no valid surface pixel falls below a DN of 1,000. Negative reflectance or NDVI outside −1 to 1 means the scaling is wrong.</p> <h2 id="mask-clouds-with-the-scene-classification-layer">Mask clouds with the Scene Classification Layer</h2> <p>The SCL band labels every L2A pixel:</p> <div class="table-responsive"> <table> <thead> <tr> <th>Value</th> <th>Class</th> <th>Keep?</th> </tr> </thead> <tbody> <tr> <td>0</td> <td>No data</td> <td>No</td> </tr> <tr> <td>1</td> <td>Saturated or defective</td> <td>No</td> </tr> <tr> <td>2</td> <td>Dark area pixels / topographic shadows</td> <td>Usually no</td> </tr> <tr> <td>3</td> <td>Cloud shadows</td> <td>No</td> </tr> <tr> <td>4</td> <td>Vegetation</td> <td>Yes</td> </tr> <tr> <td>5</td> <td>Not vegetated</td> <td>Yes</td> </tr> <tr> <td>6</td> <td>Water</td> <td>Yes</td> </tr> <tr> <td>7</td> <td>Unclassified</td> <td>Usually yes</td> </tr> <tr> <td>8</td> <td>Cloud, medium probability</td> <td>No</td> </tr> <tr> <td>9</td> <td>Cloud, high probability</td> <td>No</td> </tr> <tr> <td>10</td> <td>Thin cirrus</td> <td>No</td> </tr> <tr> <td>11</td> <td>Snow or ice</td> <td>Depends on the task</td> </tr> </tbody> </table> </div> <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">valid</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">isin</span><span class="p">(</span><span class="n">scl</span><span class="p">,</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">11</span><span class="p">])</span>
+<span class="n">red</span><span class="p">,</span> <span class="n">nir</span> <span class="o">=</span> <span class="n">reflectance</span><span class="p">[...,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">reflectance</span><span class="p">[...,</span> <span class="mi">3</span><span class="p">]</span>
+<span class="n">ndvi</span> <span class="o">=</span> <span class="p">(</span><span class="n">nir</span> <span class="o">-</span> <span class="n">red</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">nir</span> <span class="o">+</span> <span class="n">red</span> <span class="o">+</span> <span class="mf">1e-6</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="nf">median</span><span class="p">(</span><span class="n">ndvi</span><span class="p">[</span><span class="n">valid</span><span class="p">]))</span>                 <span class="c1"># 0.882 for the scene above
+</span></code></pre></div></div> <p>SCL is good enough for filtering training tiles, but it misses thin clouds and haze, and it sometimes marks bright surfaces such as sand or buildings as cloud. For a production cloud mask, consider a dedicated detector such as s2cloudless, or a deep learning model trained on a cloud dataset such as CloudSEN12.</p> <h2 id="prepare-sentinel-2-data-for-deep-learning">Prepare Sentinel-2 data for deep learning</h2> <ol> <li> <strong>Choose the bands</strong> your model needs, and keep the order fixed. Pretrained models expect a specific band order. <strong>Prithvi</strong>, for example, takes six bands from Harmonized Landsat-Sentinel data: blue, green, red, narrow NIR, SWIR 1 and SWIR 2.</li> <li> <strong>Resample to one grid,</strong> usually 10 m. Bilinear for reflectance, nearest for masks.</li> <li> <strong>Scale to reflectance</strong> with the right offset, as above.</li> <li> <strong>Normalise each band</strong> with its mean and standard deviation, computed on your training set, or use the statistics the pretrained model was trained with. Clip extreme values first, because saturated pixels and specular reflections produce outliers.</li> <li> <strong>Mask or drop cloudy tiles</strong> using SCL.</li> <li> <strong>Cut tiles</strong> of a fixed size, such as 224 or 256 pixels.</li> <li> <strong>Split by location, not at random.</strong> Neighbouring tiles are nearly identical, so a random split leaks information and overstates accuracy. Hold out whole regions or tiles for validation.</li> </ol> <p>To add indices as extra channels in a Keras pipeline, <a href="https://github.com/anas-rz/keras-climate" rel="external nofollow noopener" target="_blank">keras-climate</a> includes index transforms that work on TensorFlow, JAX and PyTorch:</p> <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">keras_climate.transforms</span> <span class="kn">import</span> <span class="n">AppendNDVI</span><span class="p">,</span> <span class="n">AppendNDWI</span><span class="p">,</span> <span class="n">AppendNBR</span>
+
+<span class="c1"># Band order: blue, green, red, nir, rededge1, swir16, swir22
+</span><span class="n">x</span> <span class="o">=</span> <span class="nc">AppendNDVI</span><span class="p">(</span><span class="n">index_nir</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">index_red</span><span class="o">=</span><span class="mi">2</span><span class="p">)(</span><span class="n">x</span><span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="nc">AppendNDWI</span><span class="p">(</span><span class="n">index_green</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">index_nir</span><span class="o">=</span><span class="mi">3</span><span class="p">)(</span><span class="n">x</span><span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="nc">AppendNBR</span><span class="p">(</span><span class="n">index_nir</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">index_swir</span><span class="o">=</span><span class="mi">6</span><span class="p">)(</span><span class="n">x</span><span class="p">)</span>   <span class="c1"># 7 bands in, 10 channels out
+</span></code></pre></div></div> <p>From here, a pretrained Sentinel-2 backbone fine-tuned on your tiles is usually the strongest starting point. My <a href="/blog/2026/climate-earth-observation-models-keras/">keras-climate tutorial</a> shows how to fine-tune a Sentinel-2 model on EuroSAT, and my <a href="/blog/2026/deep-learning-climate-earth-observation/">guide to deep learning for Earth observation</a> covers which models and datasets fit which task.</p> <h2 id="faq">FAQ</h2> <h3 id="how-many-bands-does-sentinel-2-have">How many bands does Sentinel-2 have?</h3> <p>13: four at 10 m (blue, green, red, NIR), six at 20 m (three red-edge bands, narrow NIR and two SWIR bands) and three at 60 m (coastal aerosol, water vapour and cirrus). L2A products contain 12 of them, without the B10 cirrus band.</p> <h3 id="which-sentinel-2-bands-are-used-for-ndvi">Which Sentinel-2 bands are used for NDVI?</h3> <p>B8 (near-infrared) and B4 (red): NDVI = (B8 − B4) / (B8 + B4). Both are 10 m bands, so NDVI is available at 10 m.</p> <h3 id="what-is-the-scale-factor-for-sentinel-2-reflectance">What is the scale factor for Sentinel-2 reflectance?</h3> <p>Divide by 10,000. For ESA L1C and L2A products from processing baseline 04.00 onwards (from 25 January 2022), subtract 1,000 first. Check whether your data provider has already removed that offset.</p> <h3 id="what-is-the-difference-between-sentinel-2-l1c-and-l2a">What is the difference between Sentinel-2 L1C and L2A?</h3> <p>L1C is top-of-atmosphere reflectance, before atmospheric correction. L2A is surface reflectance after atmospheric correction, with a scene classification layer for clouds. Use L2A unless a pretrained model or benchmark requires L1C.</p> <h3 id="how-often-does-sentinel-2-image-the-same-place">How often does Sentinel-2 image the same place?</h3> <p>Every 5 days at the equator with two satellites operating, and more often at higher latitudes where orbits overlap. Clouds reduce the number of usable images.</p> <h3 id="is-sentinel-2-data-free">Is Sentinel-2 data free?</h3> <p>Yes. Sentinel-2 data is free and open under the Copernicus data policy, including for commercial use.</p> </div> </article> </div> </div> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Muhammad Anas Raza. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script defer src="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.min.js" integrity="sha256-lo/r+jQ81wWrxdIiiiEEd538z4+dTJTt+leOuAS7GCw=" crossorigin="anonymous"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-publications",
+          title: "publications",
+          description: "12 papers (7 first-author) with 250+ citations, including a Best Poster Award at IEEE IJCB 2024 and Q1 journals. Newest first.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-projects",
+          title: "projects",
+          description: "Each project starts with the problem it solves and the measured result. Every number links back to a paper, a DOI, or a public repository.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-repositories",
+          title: "repositories",
+          description: "Open-source libraries you can install today: media forensics, attention in Rust, graph neural networks, vision models, and scientific ML on TensorFlow, PyTorch, and JAX.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/repositories/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "CV of Muhammad Anas Raza: Ph.D. research at Oakland University, ML systems and LLM agent projects, 12 publications, awards, and technical skills.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "nav-blog",
+          title: "blog",
+          description: "Practical notes on reliable machine learning: uncertainty quantification, calibration, conformal prediction, ML testing, and fast inference.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-personal",
+          title: "personal",
+          description: "Away from the keyboard: Muhammad Anas Raza on reading self-help, humour and history, always learning, boxing with Dragon Gate Martial Arts at Oakland University, and training for 20 pull-ups.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/personal/";
+          },
+        },{id: "post-sentinel-2-bands-explained-for-machine-learning-band-table-ndvi-composites-and-preprocessing-in-python",
+        
+          title: "Sentinel-2 Bands Explained for Machine Learning: Band Table, NDVI, Composites and Preprocessing in...",
+        
+        description: "Every Sentinel-2 band with its wavelength, resolution and use, the band combinations and spectral indices (NDVI, NDWI, NBR) that matter, and how to download and preprocess Sentinel-2 L2A data in Python for deep learning, including the 2022 reflectance offset.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/sentinel-2-bands-machine-learning/";
+          
+        },
+      },{id: "post-deep-learning-for-climate-and-earth-observation-a-guide-to-the-problems-models-and-datasets",
+        
+          title: "Deep Learning for Climate and Earth Observation: A Guide to the Problems, Models...",
+        
+        description: "A practical map of deep learning for climate science and Earth observation: land cover, change detection, flood and wildfire mapping, crop monitoring, weather forecasting, nowcasting, downscaling and climate emulation, with the models, datasets and metrics for each.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/deep-learning-climate-earth-observation/";
+          
+        },
+      },{id: "post-prithvi-fourcastnet-and-climax-in-keras-3-climate-and-satellite-deep-learning-on-tensorflow-jax-or-pytorch",
+        
+          title: "Prithvi, FourCastNet and ClimaX in Keras 3: Climate and Satellite Deep Learning on...",
+        
+        description: "Load NASA/IBM Prithvi, FourCastNet, ClimaX, Pangu-Weather and other climate and Earth-observation models in Keras 3 with real pretrained weights, and fine-tune them on Sentinel-2 using TensorFlow, JAX or PyTorch.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/climate-earth-observation-models-keras/";
+          
+        },
+      },{id: "post-reliable-machine-learning-how-i-make-ml-systems-trustworthy-in-production",
+        
+          title: "Reliable Machine Learning: How I Make ML Systems Trustworthy in Production",
+        
+        description: "How I make machine learning reliable in production: uncertainty quantification, calibration, conformal prediction, numerical parity testing, ML bug localization and repair, robustness and fairness audits.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/reliable-ml/";
+          
+        },
+      },{id: "post-conformal-prediction-in-keras-error-bars-with-a-guarantee",
+        
+          title: "Conformal Prediction in Keras: Error Bars With a Guarantee",
+        
+        description: "Add prediction intervals and prediction sets with guaranteed coverage to any trained Keras 3 model in a few lines, without retraining, using split conformal prediction and keras-proba.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/conformal-prediction-keras/";
+          
+        },
+      },{id: "projects-deeptrans-anomaly-detection-for-server-telemetry",
+          title: 'DeepTrAnS: Anomaly Detection for Server Telemetry',
+          description: "Unsupervised anomaly detection for server telemetry with 99.81% F1, ahead of TranAD, DAGMM, and OmniAnomaly (ICSC 2025).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/10_deeptrans/";
+            },},{id: "projects-real-time-food-delivery-platform",
+          title: 'Real-Time Food Delivery Platform',
+          description: "GraphQL backend with sub-second live order updates, a React 19 web client, and two React Native/Expo mobile apps for customers and managers.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/11_restaurant_platform/";
+            },},{id: "projects-pharmacy-point-of-sale-on-aws",
+          title: 'Pharmacy Point of Sale on AWS',
+          description: "Point-of-sale and inventory backend for a medical store: AWS S3 streaming uploads, MongoDB sales analytics, customer credit ledgers, and 5 user roles.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/12_medical_pos/";
+            },},{id: "projects-forensix-media-forensics-platform",
+          title: 'ForensiX: Media Forensics Platform',
+          description: "41 models for deepfake images, video, cloned voices, and forged KYC documents behind one API, with C2PA provenance, calibrated verdicts, fairness audits, and signed evidence reports.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/13_forensix/";
+            },},{id: "projects-keras-bio-biological-foundation-models",
+          title: 'Keras-Bio: Biological Foundation Models',
+          description: "Protein and DNA foundation models (ESM-2, ProtT5, DNABERT, HyenaDNA, ESMFold) on TensorFlow, PyTorch, and JAX through Keras 3.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/14_keras_bio/";
+            },},{id: "projects-keras-sciml-scientific-machine-learning",
+          title: 'Keras-SciML: Scientific Machine Learning',
+          description: "Fourier Neural Operators, DeepONet, PINN, and PINO with differentiable PDE operators and physics losses, tested on 3 backends and 3 Python versions.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/15_keras_sciml/";
+            },},{id: "projects-selfheal-ragfix-amp-transbug-repairing-ai-code",
+          title: 'SelfHeal, RAGFix &amp;amp; TransBug: Repairing AI Code',
+          description: "Automated repair for LLM agents and deep learning code: 16.21% higher repair rate than SWE-Agent (EASE 2026), +11.0% for Llama 3-8B on HumanEvalFix (IEEE BigData 2024).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/16_llm_agent_repair/";
+            },},{id: "projects-multi-vendor-shopping-mall-app-flutter",
+          title: 'Multi-Vendor Shopping Mall App (Flutter)',
+          description: "Cross-platform Flutter app with three roles (mall owner, shop owner, shopper), reactive state management, and English/Urdu localization.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/17_flutter_mall/";
+            },},{id: "projects-attention-rs-attention-mechanisms-in-rust",
+          title: 'attention-rs: Attention Mechanisms in Rust',
+          description: "38+ attention mechanisms in pure Rust on candle, matching PyTorch on all 124 parity tests, with serving KV caches, FlashAttention-2, and a zero-copy PyTorch-to-Rust bridge.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/18_attention_rs/";
+            },},{id: "projects-keras-proba-uncertainty-for-keras-3",
+          title: 'Keras-Proba: Uncertainty for Keras 3',
+          description: "Calibrated probabilities, error bars, and conformal prediction sets with a provable coverage guarantee for any Keras 3 model, on TensorFlow, JAX, and PyTorch. 200+ tests per backend.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/19_keras_proba/";
+            },},{id: "projects-timm-cpp-vision-model-inference-in-c",
+          title: 'timm.cpp: Vision Model Inference in C++',
+          description: "106 PyTorch/timm vision models running in pure C++ with up to 25.8× faster cold start and 3.4–5.8× smaller weights. No Python at runtime.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_timm_cpp/";
+            },},{id: "projects-k3node-graph-neural-networks-on-any-backend",
+          title: 'K3Node: Graph Neural Networks on Any Backend',
+          description: "Matches the full PyTorch Geometric public API on TensorFlow, PyTorch, and JAX: 65+ conv layers, 5 pretrained foundation models, and 700+ tests per backend.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/2_k3node/";
+            },},{id: "projects-k3im-keras-3-image-models",
+          title: 'K3IM: Keras 3 Image Models',
+          description: "50+ vision and spatiotemporal architectures for 1D, 2D, and 3D data, implemented from scratch for TensorFlow, PyTorch, and JAX.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/3_k3im/";
+            },},{id: "projects-keras-climate-amp-keras-geo",
+          title: 'Keras-Climate &amp;amp; keras-geo',
+          description: "Earth observation, climate forecasting, and weather nowcasting on any backend, including the NASA/IBM Prithvi geospatial foundation model in Keras 3.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/4_keras_climate/";
+            },},{id: "projects-k3-addons-advanced-multi-backend-components",
+          title: 'K3 Addons: Advanced Multi-Backend Components',
+          description: "Specialized neural network layers, attention mechanisms (MobileViT, CBAM, ECA), and custom loss functions engineered for Keras 3.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/5_k3_addons/";
+            },},{id: "projects-automas-generating-working-multi-agent-systems",
+          title: 'AutoMAS: Generating Working Multi-Agent Systems',
+          description: "Turns a plain-English description into a working multi-agent system: 82.75% Pass@1 across 91 real-world agentic systems (IEEE QRS 2026).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/6_automas/";
+            },},{id: "projects-neurogenesis-architecture-search-guided-by-llms",
+          title: 'NeuroGenesis: Architecture Search Guided by LLMs',
+          description: "Neural architecture search that reasons instead of guessing: 4 data modalities, 20 candidate backbones, and results that match or beat AutoKeras and AutoTS in far less search time (IEEE QRS 2026).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/7_neurogenesis/";
+            },},{id: "projects-locatorgraph-finding-bugs-in-deep-learning-code",
+          title: 'LocatorGraph: Finding Bugs in Deep Learning Code',
+          description: "Graph neural networks that pinpoint the exact faulty node in a model&#39;s computation graph: 89.46% AUC on bug identification across 152 sequence models (Empirical Software Engineering 2025).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/8_locatorgraph/";
+            },},{id: "projects-ruleboost-amp-multimodal-deepfake-forensics",
+          title: 'RuleBoost &amp;amp; Multimodal Deepfake Forensics',
+          description: "Best Poster Award at IEEE IJCB 2024 and a 137-citation CVPRW paper: deepfake detectors benchmarked on 100K+ videos, with up to 96.19% AUC.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_ruleboost_deepfake/";
+            },},{
+        id: 'social-cv',
+        title: 'CV',
+        section: 'Socials',
+        handler: () => {
+          window.open("/assets/pdf/resume.pdf", "_blank");
+        },
+      },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%6D%65%6D%61%6E%61%73%72%61%7A%61@%67%6D%61%69%6C.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=t6CivfwAAAAJ", "_blank");
+        },
+      },{
+        id: 'social-whatsapp',
+        title: 'whatsapp',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://wa.me/12487596730", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/anas-rz", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/memanasraza", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
